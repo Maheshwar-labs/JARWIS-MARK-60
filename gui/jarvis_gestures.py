@@ -62,6 +62,7 @@ except Exception:
     WEB_ENGINE_AVAILABLE = False
 
 # removed unused discord_bot
+MODEL_DOWNLOAD_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
 from gesture_utils import estimate_gesture_state, estimate_two_hand_zoom, orient_cursor_for_display, GestureTracker
 # removed unused smart_home
 # unused
@@ -533,6 +534,10 @@ class GestureCameraPreview(QFrame):
             self.setFixedHeight(self._collapsed_height)
         except Exception:
             pass
+        if getattr(self, '_air_hub', None) is not None:
+            self._air_hub.shutdown(getattr(self, '_reticle', None))
+        if getattr(self, '_reticle', None) is not None:
+            self._reticle.hide()
         self._set_status("Camera stopped", "lost")
 
     def _download_hand_landmarker_model(self, model_path: Path) -> bool:
@@ -678,8 +683,14 @@ class GestureCameraPreview(QFrame):
                     tasks_python = importlib.import_module("mediapipe.tasks.python")
                     options = vision.HandLandmarkerOptions(
                         base_options=tasks_python.BaseOptions(model_asset_path=str(model_path)),
+                        running_mode=vision.RunningMode.VIDEO,
                         num_hands=2,
+                        min_hand_detection_confidence=0.5,
+                        min_hand_presence_confidence=0.5,
+                        min_tracking_confidence=0.5,
                     )
+                    self._mp_ts_ms = 0
+                    self._mp_image_lib = importlib.import_module("mediapipe.tasks.python.vision.core.image")
                     self._hands = vision.HandLandmarker.create_from_options(options)
                     self._use_tasks_api = True
                     self._vision_module = vision
@@ -688,7 +699,14 @@ class GestureCameraPreview(QFrame):
                     return
 
         height, width = frame.shape[:2]
+        if float(frame.mean()) < 65.0:
+            frame = cv2.convertScaleAbs(frame, alpha=1.35, beta=24)
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        if getattr(self, '_air_hub', None) is None:
+            from gui.jarvis_air_pro import AirProHub
+            self._air_hub = AirProHub()
+        if self._air_hub.pre_frame(rgb, self._show_gesture_toast, self._set_status, getattr(self, '_reticle', None)) != 'RUN_HAND':
+            return
         landmarks: list[tuple[float, float, float]] = []
         hands_landmarks: list[list[tuple[float, float, float]]] = []
         confidence = 0.0
@@ -696,9 +714,11 @@ class GestureCameraPreview(QFrame):
         if self._use_tasks_api:
             try:
                 import numpy as np
-                image_lib = importlib.import_module("mediapipe.tasks.python.vision.core.image")
+                image_lib = getattr(self, "_mp_image_lib", None) or importlib.import_module("mediapipe.tasks.python.vision.core.image")
                 mp_image = image_lib.Image(image_lib.ImageFormat.SRGB, np.ascontiguousarray(rgb))
-                results = self._hands.detect(mp_image)
+                now_ms = int(time.monotonic() * 1000)
+                self._mp_ts_ms = max(now_ms, getattr(self, "_mp_ts_ms", 0) + 1)
+                results = self._hands.detect_for_video(mp_image, self._mp_ts_ms)
             except Exception as exc:
                 self._set_status(f"Gesture task detect error: {exc}", "lost")
                 return
@@ -738,10 +758,40 @@ class GestureCameraPreview(QFrame):
         except Exception:
             world_lm = None
 
+        if getattr(self, '_air_hub', None) is not None and self._air_hub.handle_circle(landmarks, bool(getattr(self, '_invert_cursor_x', True)), self._show_gesture_toast):
+            return
         ctrl = self._get_neural_ctrl()
         if ctrl is not None:
             ctrl.set_invert_x(bool(getattr(self, "_invert_cursor_x", True)))
             out, pill = ctrl.process(landmarks, world_landmarks=world_lm, confidence=confidence)
+            try:
+                if not hasattr(self, '_reticle') or self._reticle is None:
+                    from gui.jarvis_reticle import GestureReticleHUD
+                    self._reticle = GestureReticleHUD()
+                _rad_open = self._air_hub.post_hand(landmarks, out.state, out.paused, pill or '', bool(getattr(self, '_invert_cursor_x', True)), self._show_gesture_toast, self._reticle) if getattr(self, '_air_hub', None) is not None else False
+                if (not _rad_open) and self._reticle.update_state(state=out.state, paused=out.paused, pill=pill or '', active=bool(landmarks)):
+                    import pyautogui; pyautogui.click(); self._show_gesture_toast('Air Gesture: Dwell Click')
+                if (not _rad_open) and landmarks and len(landmarks) >= 21 and not out.paused and out.state == 'HOVER' and (time.monotonic() - getattr(self, '_macro_cd', 0.0)) > 1.3:
+                    import math, pyautogui
+                    _ps = max(1e-4, math.hypot(landmarks[9][0]-landmarks[0][0], landmarks[9][1]-landmarks[0][1]))
+                    _idx_r = math.hypot(landmarks[8][0]-landmarks[4][0], landmarks[8][1]-landmarks[4][1]) / _ps
+                    _mid_r = math.hypot(landmarks[12][0]-landmarks[4][0], landmarks[12][1]-landmarks[4][1]) / _ps
+                    _rng_r = math.hypot(landmarks[16][0]-landmarks[4][0], landmarks[16][1]-landmarks[4][1]) / _ps
+                    _pnk_r = math.hypot(landmarks[20][0]-landmarks[4][0], landmarks[20][1]-landmarks[4][1]) / _ps
+                    if _idx_r > 0.45 and _mid_r > 0.42 and _rng_r < 0.20:
+                        self._rng_streak = getattr(self, '_rng_streak', 0) + 1; self._pnk_streak = 0
+                        if self._rng_streak >= 3:
+                            self._rng_streak = 0; self._macro_cd = time.monotonic(); pyautogui.hotkey('win', 'tab'); self._show_gesture_toast('Air Macro: Task View (Win+Tab)')
+                    elif _idx_r > 0.45 and _mid_r > 0.42 and _pnk_r < 0.20:
+                        self._pnk_streak = getattr(self, '_pnk_streak', 0) + 1; self._rng_streak = 0
+                        if self._pnk_streak >= 3:
+                            self._pnk_streak = 0; self._macro_cd = time.monotonic(); pyautogui.hotkey('win', 'd'); self._show_gesture_toast('Air Macro: Show Desktop (Win+D)')
+                    else:
+                        self._rng_streak, self._pnk_streak = 0, 0
+                else:
+                    self._rng_streak, self._pnk_streak = 0, 0
+            except Exception:
+                pass
             if pill:
                 self._show_gesture_toast(f"⚡ JARVIS Air: {pill}")
             if out.paused:
@@ -781,22 +831,25 @@ class GestureCameraPreview(QFrame):
                 _press_media_key("playpause")
                 self._show_gesture_toast("✋ Air Gesture: Play / Pause")
 
-            elif action == "swipe_right":
-                # If tracking is inverted, swiping hand to user's right moves next
-                _press_media_key("nexttrack")
-                try:
-                    pyautogui.press("right")
-                except Exception:
-                    pass
-                self._show_gesture_toast("👉 Air Gesture: Next Track / Slide")
-
-            elif action == "swipe_left":
-                _press_media_key("prevtrack")
-                try:
-                    pyautogui.press("left")
-                except Exception:
-                    pass
-                self._show_gesture_toast("👈 Air Gesture: Previous Track / Slide")
+            elif action in ("swipe_right", "swipe_left"):
+                import ctypes
+                _u32 = ctypes.windll.user32; _hw = _u32.GetForegroundWindow(); _ln = _u32.GetWindowTextLengthW(_hw); _bf = ctypes.create_unicode_buffer(_ln + 1); _u32.GetWindowTextW(_hw, _bf, _ln + 1)
+                _title = _bf.value.lower()
+                _is_yt = any(k in _title for k in ("youtube", "vlc", "media player"))
+                _is_tab = (not _is_yt) and any(k in _title for k in ("chrome", "edge", "brave", "firefox", "visual studio code"))
+                if _is_tab:
+                    pyautogui.hotkey("ctrl", "tab") if action == "swipe_right" else pyautogui.hotkey("ctrl", "shift", "tab")
+                    self._show_gesture_toast("Air Gesture: Next Tab" if action == "swipe_right" else "Air Gesture: Prev Tab")
+                elif _is_yt:
+                    pyautogui.press("l" if "youtube" in _title else "right") if action == "swipe_right" else pyautogui.press("j" if "youtube" in _title else "left")
+                    self._show_gesture_toast("Air Gesture: Forward 10s" if action == "swipe_right" else "Air Gesture: Rewind 10s")
+                else:
+                    _press_media_key("nexttrack" if action == "swipe_right" else "prevtrack")
+                    try:
+                        pyautogui.press("right" if action == "swipe_right" else "left")
+                    except Exception:
+                        pass
+                    self._show_gesture_toast("Air Gesture: Next Track / Slide" if action == "swipe_right" else "Air Gesture: Previous Track / Slide")
 
             elif action == "volume_up":
                 _press_media_key("volumeup")

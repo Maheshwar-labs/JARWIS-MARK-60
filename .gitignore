@@ -5,3 +5,11 @@ __pycache__/
 config/api_keys.json 
 *secret* 
 *token*
+
+# Local backups & runtime state
+_gesture_full_backup/
+*.bak
+*.old.pyw
+None
+logs/
+cloud_state/

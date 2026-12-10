@@ -474,6 +474,12 @@ def _startable(name: str) -> bool:
         return True
     if _SYSTEM == "Darwin":
         return True                    # `open -a` knows names the folders do not show
+    try:
+        from core.smart_launcher import WEB_FALLBACK
+        if name.strip().lower() in WEB_FALLBACK:
+            return True
+    except Exception:
+        pass
     return not installed_apps.catalog() or installed_apps.find(name) is not None
 
 

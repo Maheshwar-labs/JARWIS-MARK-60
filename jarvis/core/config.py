@@ -24,7 +24,7 @@ class NeuralAirConfig:
     pinch_down: float = 0.23
     pinch_up: float = 0.36
     pinch_confirm_frames: int = 2
-    lookback_ms: float = 100.0
+    lookback_ms: float = 115.0
     drag_delay_s: float = 0.30
     drag_move_px: float = 16.0
     double_click_window_s: float = 0.38
@@ -40,8 +40,8 @@ class NeuralAirConfig:
     headless_tracking: bool = False
     target_inference_hz: int = 18
     magnet_enabled: bool = True
-    magnet_radius_px: float = 42.0
-    magnet_strength: float = 0.28
+    magnet_radius_px: float = 36.0
+    magnet_strength: float = 0.25
 
     @classmethod
     def load(cls, path: Path = CONFIG_PATH) -> "NeuralAirConfig":

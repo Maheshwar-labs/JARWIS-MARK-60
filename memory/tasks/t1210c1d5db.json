@@ -1,0 +1,46 @@
+{
+ "id": "t1210c1d5db",
+ "agent": "researcher",
+ "title": "Thoroughly research the Blue Access coalition announced by Water.or…",
+ "task": "Thoroughly research the Blue Access coalition announced by Water.org and the World Bank. Find details on the $10B fundraising mechanism, specific goals for improving water access, key partner organizations, and expected global impact.",
+ "origin": "desk",
+ "deliver": "voice",
+ "status": "failed",
+ "created": 1796905153.8255403,
+ "started": 1796905153.9828124,
+ "finished": 1796905155.2960927,
+ "not_before": 0.0,
+ "budget": {
+  "minutes": 15,
+  "rounds": 300
+ },
+ "used": {
+  "rounds": 0,
+  "seconds": 1.3
+ },
+ "attempts": 0,
+ "quota_until": 0.0,
+ "wrap_up": false,
+ "notes_in": [],
+ "events": [
+  {
+   "t": 1796905153.8610554,
+   "kind": "state",
+   "text": "queued"
+  },
+  {
+   "t": 1796905153.99208,
+   "kind": "state",
+   "text": "running"
+  },
+  {
+   "t": 1796905155.3117332,
+   "kind": "state",
+   "text": "failed: no model answered — gemini-3-flash-preview: Cannot send a request, as the client has been closed.; gemini-2.5-flash: Cannot send a request, as the client has been closed.; gemini-2.5-flash-lite: Cannot send a request, as the client has been closed."
+  }
+ ],
+ "files": [],
+ "result": "",
+ "report": "",
+ "error": "no model answered — gemini-3-flash-preview: Cannot send a request, as the client has been closed.; gemini-2.5-flash: Cannot send a request, as the client has been closed.; gemini-2.5-flash-lite: Cannot send a request, as the client has been closed."
+}
