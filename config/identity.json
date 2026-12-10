@@ -1,0 +1,23 @@
+{
+    "owner": {
+        "name": "",
+        "preferred_name": "",
+        "role": "",
+        "location": "",
+        "interests": [],
+        "about": ""
+    },
+    "assistant": {
+        "name": "Jarvis",
+        "application_name": "JARVIS",
+        "title": "Personal AI Assistant"
+    },
+    "behavior": {
+        "mode": "professional",
+        "proactive": true,
+        "custom_instructions": ""
+    },
+    "system": {
+        "shared_computer": false
+    }
+}
