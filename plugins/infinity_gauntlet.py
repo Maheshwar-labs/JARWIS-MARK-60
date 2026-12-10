@@ -1,15 +1,15 @@
-"""
+﻿"""
 Plugin - The Infinity Gauntlet (Master 6-Stone Marvel Ecosystem Orchestrator).
 
 Strictly inside plugins/ (zero edits to main.py or ui.py).
-100% Python stdlib — dynamically chains all Marvel Industry plugins in one command.
+100% Python stdlib â€” dynamically chains all Marvel Industry plugins in one command.
 
 Snaps:
-  • status_snap    : Audits all 6 Stones / Marvel Industry modules for readiness.
-  • morning_snap   : S.H.I.E.L.D. Self-Pentest + TVA Nexus Scan + Stark Lab Portal.
-  • creator_snap   : Starts Kimoyo Beads Wi-Fi bridge + Cerebro scan + Coding Portal.
-  • night_snap     : DUM-E Plugins ZIP Backup + Clean Slate temp clean + Barn Door privacy.
-  • emergency_snap : S.H.I.E.L.D. Threat Hunt + Veronica RAM scan (safe confirm=False) + Barn Door.
+  â€¢ status_snap    : Audits all 6 Stones / Marvel Industry modules for readiness.
+  â€¢ morning_snap   : S.H.I.E.L.D. Self-Pentest + TVA Nexus Scan + Stark Lab Portal.
+  â€¢ creator_snap   : Starts Kimoyo Beads Wi-Fi bridge + Cerebro scan + Coding Portal.
+  â€¢ night_snap     : DUM-E Plugins ZIP Backup + Clean Slate temp clean + Barn Door privacy.
+  â€¢ emergency_snap : S.H.I.E.L.D. Threat Hunt + Veronica RAM scan (safe confirm=False) + Barn Door.
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ STONES: list[tuple[str, str, str]] = [
 ]
 
 VOICE_CUE = (
-    "[Voice Delivery: Speak with epic, calm Avengers Command authority — like Tony Stark activating "
+    "[Voice Delivery: Speak with epic, calm Avengers Command authority â€” like Maheshwar activating "
     "the Nano Gauntlet ('All six stones aligned.', 'Snap executed.'). "
     "Match the user's language (English, Hindi, or Hinglish) concisely.]"
 )
@@ -137,9 +137,9 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
             return _run_chain(
                 "MORNING SNAP (STARK TOWER IGNITION)",
                 [
-                    ("Soul Stone — S.H.I.E.L.D. Pentest", "shield_insight", {"action": "self_pentest"}),
-                    ("Time Stone — TVA Nexus Scan", "tva_tempad", {"action": "detect_nexus"}),
-                    ("Kamar-Taj — Stark Lab Portal", "sling_ring", {"action": "open_portal", "portal": "stark_lab"}),
+                    ("Soul Stone â€” S.H.I.E.L.D. Pentest", "shield_insight", {"action": "self_pentest"}),
+                    ("Time Stone â€” TVA Nexus Scan", "tva_tempad", {"action": "detect_nexus"}),
+                    ("Kamar-Taj â€” Stark Lab Portal", "sling_ring", {"action": "open_portal", "portal": "stark_lab"}),
                 ],
                 player,
                 session_memory,
@@ -149,9 +149,9 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
             return _run_chain(
                 "CREATOR SNAP (DEV & WIRELESS SYNC)",
                 [
-                    ("Space Stone — Wakanda Kimoyo Beads", "kimoyo_beads", {"action": "start"}),
-                    ("Cerebro — PC Telepathic Index", "cerebro_search", {"action": "scan_mind"}),
-                    ("Kamar-Taj — Coding Portal", "sling_ring", {"action": "open_portal", "portal": "coding"}),
+                    ("Space Stone â€” Wakanda Kimoyo Beads", "kimoyo_beads", {"action": "start"}),
+                    ("Cerebro â€” PC Telepathic Index", "cerebro_search", {"action": "scan_mind"}),
+                    ("Kamar-Taj â€” Coding Portal", "sling_ring", {"action": "open_portal", "portal": "coding"}),
                 ],
                 player,
                 session_memory,
@@ -161,9 +161,9 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
             return _run_chain(
                 "NIGHT SNAP (VAULT & LOCKDOWN)",
                 [
-                    ("Reality Stone — DUM-E Plugins Backup", "dume_workshop", {"action": "backup_plugins"}),
-                    ("Power Stone — Clean Slate Temp Cleaner", "stark_protocols", {"protocol": "clean_slate"}),
-                    ("Power Stone — Barn Door Privacy", "stark_protocols", {"protocol": "barn_door", "lock_screen": lock_screen}),
+                    ("Reality Stone â€” DUM-E Plugins Backup", "dume_workshop", {"action": "backup_plugins"}),
+                    ("Power Stone â€” Clean Slate Temp Cleaner", "stark_protocols", {"protocol": "clean_slate"}),
+                    ("Power Stone â€” Barn Door Privacy", "stark_protocols", {"protocol": "barn_door", "lock_screen": lock_screen}),
                 ],
                 player,
                 session_memory,
@@ -173,9 +173,9 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
             return _run_chain(
                 "EMERGENCY SNAP (RED ALERT DEFENSE)",
                 [
-                    ("Soul Stone — S.H.I.E.L.D. Threat Hunt", "shield_insight", {"action": "threat_hunt"}),
-                    ("Power Stone — Veronica Scan (Safe)", "stark_protocols", {"protocol": "veronica", "confirm": False}),
-                    ("Power Stone — Barn Door Privacy", "stark_protocols", {"protocol": "barn_door", "lock_screen": lock_screen}),
+                    ("Soul Stone â€” S.H.I.E.L.D. Threat Hunt", "shield_insight", {"action": "threat_hunt"}),
+                    ("Power Stone â€” Veronica Scan (Safe)", "stark_protocols", {"protocol": "veronica", "confirm": False}),
+                    ("Power Stone â€” Barn Door Privacy", "stark_protocols", {"protocol": "barn_door", "lock_screen": lock_screen}),
                 ],
                 player,
                 session_memory,

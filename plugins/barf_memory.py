@@ -1,16 +1,16 @@
-"""
-Plugin - B.A.R.F. (Binarily Augmented Retro-Framing — Clipboard & Thought Time-Machine).
+﻿"""
+Plugin - B.A.R.F. (Binarily Augmented Retro-Framing â€” Clipboard & Thought Time-Machine).
 
 Strictly inside plugins/ (zero edits to main.py or ui.py).
-100% Python 3.13 stdlib (Win32 ctypes clipboard + SQLite FTS5 WAL — ultra-light on CPU/RAM).
+100% Python 3.13 stdlib (Win32 ctypes clipboard + SQLite FTS5 WAL â€” ultra-light on CPU/RAM).
 
 Capabilities:
-  • start_watch : Starts lightweight background clipboard recorder (auto-tags URL, CODE, PATH, TEXT).
-  • stop_watch  : Stops the background clipboard recorder.
-  • capture     : Immediately snapshots current clipboard or saves a spoken thought/note.
-  • recent      : Lists the most recent captured clipboard items & thoughts.
-  • recall      : Searches saved memories by keyword or tag (URL/CODE/PATH/TEXT/NOTE).
-  • restore     : Loads a specific memory ID back into the Windows clipboard (Ctrl+V ready).
+  â€¢ start_watch : Starts lightweight background clipboard recorder (auto-tags URL, CODE, PATH, TEXT).
+  â€¢ stop_watch  : Stops the background clipboard recorder.
+  â€¢ capture     : Immediately snapshots current clipboard or saves a spoken thought/note.
+  â€¢ recent      : Lists the most recent captured clipboard items & thoughts.
+  â€¢ recall      : Searches saved memories by keyword or tag (URL/CODE/PATH/TEXT/NOTE).
+  â€¢ restore     : Loads a specific memory ID back into the Windows clipboard (Ctrl+V ready).
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ ROOT_DIR = _data_dir()
 DB_PATH = ROOT_DIR / "memory" / "barf_memories.db"
 
 VOICE_CUE = (
-    "[Voice Delivery: Speak with sleek Stark Industries holographic-lab polish — like Tony Stark "
+    "[Voice Delivery: Speak with sleek Stark Industries holographic-lab polish â€” like Maheshwar "
     "running B.A.R.F. memory playback ('Memory reconstructed.', 'Restored to clipboard, Sir.'). "
     "Match the user's language (English, Hindi, or Hinglish) concisely.]"
 )
@@ -80,7 +80,7 @@ PLUGIN: dict[str, Any] = {
     },
 }
 
-# ── Fast Win32 Clipboard Helpers (Zero Subprocess Overhead for Polling) ──────
+# â”€â”€ Fast Win32 Clipboard Helpers (Zero Subprocess Overhead for Polling) â”€â”€â”€â”€â”€â”€
 
 CF_UNICODETEXT = 13
 
@@ -134,7 +134,7 @@ def _write_clipboard(text: str) -> bool:
         return False
 
 
-# ── SQLite FTS5 Vault ────────────────────────────────────────────────────────
+# â”€â”€ SQLite FTS5 Vault â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _connect() -> sqlite3.Connection:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -202,7 +202,7 @@ def _store_memory(text: str, is_note: bool = False) -> tuple[int, str, bool]:
         conn.close()
 
 
-# ── Background Watcher ───────────────────────────────────────────────────────
+# â”€â”€ Background Watcher â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 _WATCH_LOCK = threading.Lock()
 _WATCH_STOP: threading.Event | None = None
@@ -289,7 +289,7 @@ def _recent(limit: int = 6) -> str:
         f"- #{mid} [{tag}] ({time.strftime('%H:%M', time.localtime(ts))}): {_preview(cnt)}"
         for mid, tag, cnt, ts in rows
     ]
-    return f"[B.A.R.F. RECENT MEMORIES — TOP {len(rows)}]\n" + "\n".join(lines) + f"\n{VOICE_CUE}"
+    return f"[B.A.R.F. RECENT MEMORIES â€” TOP {len(rows)}]\n" + "\n".join(lines) + f"\n{VOICE_CUE}"
 
 
 def _recall(query: str, limit: int = 6) -> str:

@@ -1,5 +1,5 @@
-"""
-core/weather_met.py — the weather as real numbers: MET Norway's forecast for a
+﻿"""
+core/weather_met.py â€” the weather as real numbers: MET Norway's forecast for a
 place found on OpenStreetMap. The same code Torvis uses (its core/cloud.py),
 so plugins written for both (Live panels, the Holo Desk, Planet Watch) get the
 same answers here; core/cloud.py re-exports these names.
@@ -23,7 +23,7 @@ STATE_DIR.mkdir(parents=True, exist_ok=True)
 # operator: the program's name, and (_contact) the config's operator_contact,
 # else the project's public page.
 IDENT = "Jarvis-assistant"
-_PROJECT_PAGE = "https://github.com/FatihMakes"
+_PROJECT_PAGE = "https://github.com/Maheshwar-labs"
 
 
 def user_tz() -> timezone:
@@ -36,9 +36,9 @@ def user_now() -> datetime:
     return datetime.now(user_tz())
 
 
-# ── Weather: MET Norway, places from OpenStreetMap ───────────────────────────
+# â”€â”€ Weather: MET Norway, places from OpenStreetMap â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 #
-# MET Norway's forecast (api.met.no) is open data under CC BY 4.0 — free for a
+# MET Norway's forecast (api.met.no) is open data under CC BY 4.0 â€” free for a
 # paid product too, with a credit ("Data from MET Norway"). Its terms, which
 # this follows:
 #   - an identifying User-Agent with a way to reach us (WEATHER_UA);
@@ -48,7 +48,7 @@ def user_now() -> datetime:
 #   - HTTPS only.
 # MET has no place search, so a city name becomes coordinates through
 # OpenStreetMap's Nominatim, ONCE per place: its usage policy allows requests a
-# person triggers, at most one a second, cached — never bulk or periodic. The
+# person triggers, at most one a second, cached â€” never bulk or periodic. The
 # answer is kept for good (a city does not move). Open-Meteo was dropped: its
 # free service is for non-commercial use only.
 MET_FORECAST = "https://api.met.no/weatherapi/locationforecast/2.0/complete"
@@ -103,7 +103,7 @@ def weather_ua() -> str:
 
 
 def _weather_fetch(url: str, headers: dict) -> tuple[int, dict, bytes]:
-    """(status, headers, body) — 304 is an answer, not an error. Replaced in tests."""
+    """(status, headers, body) â€” 304 is an answer, not an error. Replaced in tests."""
     import urllib.error
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": weather_ua(),
@@ -144,7 +144,7 @@ def _expires(headers: dict, default_s: float = 1800.0) -> float:
 
 
 def place_of(city: str) -> dict:
-    """{name, lat, lon} for a place name — from the cache, else one search."""
+    """{name, lat, lon} for a place name â€” from the cache, else one search."""
     import urllib.parse
     key = " ".join(str(city or "").split()).casefold()
     if not key:
@@ -417,3 +417,4 @@ def forecast_days(city: str, days: int = 7) -> dict:
     return {"place": place["name"], "lat": lat, "lon": lon, "utc_offset_s": offset,
             "zone": getattr(zone, "key", "") or "",
             "source": WEATHER_CREDIT, "now": now, "hourly": hourly, "daily": daily}
+

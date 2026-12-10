@@ -1,11 +1,11 @@
-"""
+﻿"""
 Plugin - Stark Protocols (Veronica, Barn Door, House Party, Clean Slate).
 
 Strictly inside plugins/ (zero edits to main.py or ui.py).
 Safety-first design:
-  • Veronica ALWAYS scans first (confirm=False) and asks the user for explicit confirmation
+  â€¢ Veronica ALWAYS scans first (confirm=False) and asks the user for explicit confirmation
     before terminating any heavy application (confirm=True).
-  • Never terminates Windows system processes or Mark 59 / Python itself.
+  â€¢ Never terminates Windows system processes or Mark 59 / Python itself.
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ PLUGIN: dict[str, Any] = {
     ],
     "name": "stark_protocols",
     "description": (
-        "Executes Tony Stark system protocols on Windows. "
+        "Executes Maheshwar system protocols on Windows. "
         "CRITICAL RULE FOR VERONICA: When the user first asks to deploy Veronica or free RAM/kill heavy apps, "
         "ALWAYS call protocol='veronica' with confirm=false FIRST to scan and list the heavy apps and ask the user "
         "for permission. ONLY call protocol='veronica' with confirm=true AFTER the user explicitly says yes/confirm. "
@@ -143,7 +143,7 @@ def _run_veronica(confirm: bool, requested_apps: list[str] | None = None) -> str
         if not heavy:
             return (
                 f"Veronica scan complete: CPU {cpu:.0f}%, RAM {ram_pct:.0f}%. "
-                "Koi bhi heavy non-system app 80 MB se upar nahi mila — sab normal hai."
+                "Koi bhi heavy non-system app 80 MB se upar nahi mila â€” sab normal hai."
             )
 
         with _STATE_LOCK:
@@ -151,11 +151,11 @@ def _run_veronica(confirm: bool, requested_apps: list[str] | None = None) -> str
             _PENDING_EXPIRES = time.monotonic() + 180.0  # 3-minute confirmation window
 
         lines = "\n".join(
-            f"- {item['name']} ({len(item['pids'])} proc) — {item['ram_mb']:.0f} MB RAM"
+            f"- {item['name']} ({len(item['pids'])} proc) â€” {item['ram_mb']:.0f} MB RAM"
             for item in heavy
         )
         return (
-            f"[VERONICA SCAN — CONFIRMATION REQUIRED]\n"
+            f"[VERONICA SCAN â€” CONFIRMATION REQUIRED]\n"
             f"Current Load: CPU {cpu:.0f}% | RAM {ram_pct:.0f}%\n"
             f"Heavy Apps Found:\n{lines}\n\n"
             "[IMPORTANT: DO NOT kill anything yet. Read out the top 2-3 heavy apps with their RAM usage "
@@ -296,7 +296,7 @@ def _run_house_party(mode: str = "coding", player: Any = None, session_memory: A
             pass
 
     return (
-        f"[HOUSE PARTY PROTOCOL — {mode.upper()} MODE]\n"
+        f"[HOUSE PARTY PROTOCOL â€” {mode.upper()} MODE]\n"
         f"Deployed: {', '.join(launched) or 'Workspace ready'}."
     )
 

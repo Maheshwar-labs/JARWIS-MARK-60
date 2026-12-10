@@ -1,16 +1,16 @@
-"""
+﻿"""
 Plugin - DUM-E Workshop Automator (Stark Lab Robotic Assistant).
 
 Strictly inside plugins/ (zero edits to main.py or ui.py).
 Zero extra pip dependencies (100% Python stdlib).
 
 Capabilities:
-  • organize         : Auto-sorts Downloads/Desktop into clean categories (supports dry_run).
-  • undo_organize    : Reverts the last organize run cleanly using memory/dume_undo_log.json.
-  • scaffold_project : Generates starter project folders (python, flask, web, mark59_plugin).
-  • backup_plugins   : Creates a timestamped ZIP backup of all Mark 59 plugins.
-  • find_duplicates  : Fast size + SHA-256 duplicate file scanner (read-only safe).
-  • fire_extinguisher: Classic DUM-E lab cleanup of stray .tmp files in memory/.
+  â€¢ organize         : Auto-sorts Downloads/Desktop into clean categories (supports dry_run).
+  â€¢ undo_organize    : Reverts the last organize run cleanly using memory/dume_undo_log.json.
+  â€¢ scaffold_project : Generates starter project folders (python, flask, web, mark59_plugin).
+  â€¢ backup_plugins   : Creates a timestamped ZIP backup of all Mark 59 plugins.
+  â€¢ find_duplicates  : Fast size + SHA-256 duplicate file scanner (read-only safe).
+  â€¢ fire_extinguisher: Classic DUM-E lab cleanup of stray .tmp files in memory/.
 """
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ CATEGORIES: dict[str, set[str]] = {
 SKIP_EXTS: set[str] = {".lnk", ".ini", ".url", ".tmp", ".crdownload", ".part", ".download"}
 
 VOICE_CUE = (
-    "[Voice Delivery: Speak as DUM-E, Tony Stark's overly enthusiastic, loyal, slightly clumsy workshop robot. "
+    "[Voice Delivery: Speak as DUM-E, Maheshwar's overly enthusiastic, loyal, slightly clumsy workshop robot. "
     "Use short upbeat mechanical beeps/energy ('*whirrs proudly*', 'Fire extinguisher on standby, Sir!') "
     "and match the user's language (English, Hindi, or Hinglish).]"
 )
@@ -141,7 +141,7 @@ def _unique_dest(dest: Path) -> Path:
 def _organize_folder(target: str, dry_run: bool = False) -> str:
     folder = _resolve_folder(target)
     if not folder.is_dir():
-        return f"DUM-E: Folder nahi mila — {folder}\n{VOICE_CUE}"
+        return f"DUM-E: Folder nahi mila â€” {folder}\n{VOICE_CUE}"
 
     counts: dict[str, int] = {}
     moves: list[dict[str, str]] = []
@@ -171,7 +171,7 @@ def _organize_folder(target: str, dry_run: bool = False) -> str:
     breakdown = ", ".join(f"{k}: {v}" for k, v in sorted(counts.items()))
     if dry_run:
         return (
-            f"[DUM-E ORGANIZE PREVIEW — {folder.name}]\n"
+            f"[DUM-E ORGANIZE PREVIEW â€” {folder.name}]\n"
             f"Files ready to sort ({total} total): {breakdown}\n"
             f"Run with dry_run=false to actually move them.\n{VOICE_CUE}"
         )
@@ -189,8 +189,8 @@ def _organize_folder(target: str, dry_run: bool = False) -> str:
         pass
 
     return (
-        f"[DUM-E ORGANIZED — {folder.name}]\n"
-        f"Sorted {len(moves)} files ({breakdown}). Undo log saved — bol dena agar wapas karna ho!\n{VOICE_CUE}"
+        f"[DUM-E ORGANIZED â€” {folder.name}]\n"
+        f"Sorted {len(moves)} files ({breakdown}). Undo log saved â€” bol dena agar wapas karna ho!\n{VOICE_CUE}"
     )
 
 
@@ -301,7 +301,7 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
         (base / "app.js").write_text(f'console.log("{clean} initialized by DUM-E.");\n', encoding="utf-8")
     else:
         (base / "main.py").write_text(
-            f'"""{clean} — Starter Python Project by DUM-E."""\n\n'
+            f'"""{clean} â€” Starter Python Project by DUM-E."""\n\n'
             'def main() -> None:\n'
             f'    print("{clean} online!")\n\n'
             'if __name__ == "__main__":\n'
@@ -351,7 +351,7 @@ def _file_sha256(path: Path) -> str:
 def _find_duplicates(target: str) -> str:
     folder = _resolve_folder(target)
     if not folder.is_dir():
-        return f"DUM-E: Folder nahi mila — {folder}\n{VOICE_CUE}"
+        return f"DUM-E: Folder nahi mila â€” {folder}\n{VOICE_CUE}"
 
     by_size: dict[int, list[Path]] = {}
     scanned = 0
@@ -390,7 +390,7 @@ def _find_duplicates(target: str) -> str:
     dups.sort(key=lambda x: x[0], reverse=True)
     lines = "\n".join(f"- ({mb:.2f} MB each): {' == '.join(names[:3])}" for mb, names in dups[:6])
     return (
-        f"[DUM-E DUPLICATE SCAN — {folder.name}]\n"
+        f"[DUM-E DUPLICATE SCAN â€” {folder.name}]\n"
         f"Found {len(dups)} duplicate groups (~{wasted_bytes / (1024.0 * 1024.0):.2f} MB recoverable):\n{lines}\n"
         f"(Read-only scan: nothing deleted.)\n{VOICE_CUE}"
     )
@@ -409,7 +409,7 @@ def _fire_extinguisher() -> str:
     return (
         f"[DUM-E FIRE EXTINGUISHER DEPLOYED!]\n"
         f"*PSSSSSHHH!* Cleared {cleaned} stray .tmp files from memory/. "
-        f"No actual fire detected, Sir — just staying prepared!\n{VOICE_CUE}"
+        f"No actual fire detected, Sir â€” just staying prepared!\n{VOICE_CUE}"
     )
 
 

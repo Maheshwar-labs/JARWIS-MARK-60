@@ -1,4 +1,4 @@
-# JARVIS Mark 60 - Maheshwar Edition
+﻿# JARVIS Mark 60 - Maheshwar Edition
 
 **The Ultimate Cross-Platform Personal AI Assistant & Neural-Air OS**  
 **Created & Engineered by [Maheshwar](https://github.com/Maheshwar-labs)** *(Built on the Mark LIX (59) base architecture)*
@@ -42,5 +42,6 @@ python main.py
 
 ## Credits & License
 - **Creator (Maheshwar Edition):** Maheshwar ([Maheshwar-labs](https://github.com/Maheshwar-labs))
-- **Base Architecture:** Built upon Mark LIX (59) by PowerPlay / FatihMakes.
+- **Creator:** Maheshwar ([Maheshwar-labs](https://github.com/Maheshwar-labs))
 - **License:** Licensed under the **MIT License** (see `LICENSE`).
+

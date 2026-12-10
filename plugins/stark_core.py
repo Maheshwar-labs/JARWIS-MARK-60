@@ -1,15 +1,15 @@
-"""
-plugins/stark_core.py — Tony Stark Core Intelligence Suite for JARVIS.
+﻿"""
+plugins/stark_core.py â€” Maheshwar Core Intelligence Suite for JARVIS.
 
 Unifies three core capabilities in one drop-in, guidelines-compliant plugin:
-  1. Advanced Decision Making  — Fuses live PC telemetry, active app, memory,
+  1. Advanced Decision Making  â€” Fuses live PC telemetry, active app, memory,
      recent conversations, and upcoming routines to anticipate needs & propose
      or run safe next steps before you ask.
-  2. Synchronous Multi-Modal   — Lightweight background watcher that combines
+  2. Synchronous Multi-Modal   â€” Lightweight background watcher that combines
      screen state (change-triggered, low CPU), hand/gesture state (from shared
      _hands.SERVICE without fighting for the camera), presence, and recent voice
      context into unified situational awareness.
-  3. Universal Digital Control — Single command router across local PC tools,
+  3. Universal Digital Control â€” Single command router across local PC tools,
      smart-home/IoT (Home Assistant, MQTT, HTTP webhooks for home/car/office/
      Android Tasker), and multi-environment scenes with safety guardrails.
 
@@ -27,17 +27,17 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional
 
-# ── Plugin Declaration (auto-discovered by core/plugin_loader.py) ────────────
+# â”€â”€ Plugin Declaration (auto-discovered by core/plugin_loader.py) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 PLUGIN = {
     "name": "stark_core",
     "tier": 1,
     "brief": (
-        "Tony Stark core: anticipate needs, sync voice+screen+gesture awareness, "
+        "Maheshwar core: anticipate needs, sync voice+screen+gesture awareness, "
         "and control PC, home, car, phone, and office devices together."
     ),
     "description": (
-        "Unified Tony Stark intelligence module with three capabilities: "
+        "Unified Maheshwar intelligence module with three capabilities: "
         "(1) Advanced Decision Making ('anticipate'): analyzes active apps, system load, "
         "memory, recent chats, and upcoming routines to predict needs and prepare workflows; "
         "(2) Synchronous Multi-Modal Understanding ('watch_start', 'watch_stop', 'sync_snapshot'): "
@@ -109,7 +109,7 @@ PLUGIN = {
     },
 }
 
-# ── Paths & Safety Boundaries ────────────────────────────────────────────────
+# â”€â”€ Paths & Safety Boundaries â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 _BASE_DIR = Path(__file__).resolve().parents[1]
 _STATE_FILE = _BASE_DIR / "memory" / "stark_core_state.json"
@@ -166,7 +166,7 @@ _DEFAULT_SCENES: dict[str, dict[str, Any]] = {
 }
 
 
-# ── Persistent State (never touches config/api_keys.json) ────────────────────
+# â”€â”€ Persistent State (never touches config/api_keys.json) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _load_state() -> dict[str, Any]:
     with _STATE_LOCK:
@@ -193,7 +193,7 @@ def _save_state(state: dict[str, Any]) -> None:
             print(f"[StarkCore] state save error: {exc}")
 
 
-# ── Safe UI Helpers ──────────────────────────────────────────────────────────
+# â”€â”€ Safe UI Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _ui_log(player, text: str) -> None:
     if player is not None and callable(getattr(player, "write_log", None)):
@@ -254,7 +254,7 @@ def _safe_run_tool(player, name: str, args: dict, allow_sensitive: bool = False)
         return "failed", f"{type(exc).__name__}: {exc}"
 
 
-# ── Safe Gemini Wrapper (always via core.gemini) ─────────────────────────────
+# â”€â”€ Safe Gemini Wrapper (always via core.gemini) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _gemini_json(prompt: str) -> Optional[dict]:
     try:
@@ -292,7 +292,7 @@ def _gemini_text(prompt: str, image_bytes: Optional[bytes] = None) -> Optional[s
         return None
 
 
-# ── Context & Multi-Modal Sensing (Lightweight, CPU-Friendly) ────────────────
+# â”€â”€ Context & Multi-Modal Sensing (Lightweight, CPU-Friendly) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _capture_screen_metrics() -> dict[str, Any]:
     """Capture a tiny downscaled screen frame via mss + numpy for change detection."""
@@ -457,7 +457,7 @@ def _build_full_context(goal: str = "") -> dict[str, Any]:
     }
 
 
-# ── Pillar 2: Synchronous Multi-Modal Background Watcher ─────────────────────
+# â”€â”€ Pillar 2: Synchronous Multi-Modal Background Watcher â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class _MultiModalWatcher:
     """Runs on a single daemon thread. Detects meaningful screen/app/gesture
@@ -594,7 +594,7 @@ class _MultiModalWatcher:
             _ui_content(self._player, "MULTI-MODAL SYNC ALERT", f"{summary}\n\n{advice}")
             _ui_say(
                 self._player,
-                f"[PROACTIVE MULTI-MODAL INSIGHT] {advice} — Speak this briefly to the user.",
+                f"[PROACTIVE MULTI-MODAL INSIGHT] {advice} â€” Speak this briefly to the user.",
             )
 
 
@@ -602,7 +602,7 @@ _WATCHER = _MultiModalWatcher()
 atexit.register(_WATCHER.stop)
 
 
-# ── Pillar 1: Advanced Decision Making Engine ────────────────────────────────
+# â”€â”€ Pillar 1: Advanced Decision Making Engine â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _fallback_anticipation(ctx: dict[str, Any]) -> dict[str, Any]:
     """Deterministic zero-API reasoning fallback when offline or rate-limited."""
@@ -612,7 +612,7 @@ def _fallback_anticipation(ctx: dict[str, Any]) -> dict[str, Any]:
     next_steps = []
 
     if (tel.get("ram_pct") or 0) >= 80:
-        insights.append(f"RAM load is high ({tel['ram_pct']}%) — heavy apps: {', '.join(tel.get('heavy_apps', [])[:3])}.")
+        insights.append(f"RAM load is high ({tel['ram_pct']}%) â€” heavy apps: {', '.join(tel.get('heavy_apps', [])[:3])}.")
         next_steps.append("Close unused browser tabs or heavy background apps to keep performance smooth.")
     if (tel.get("cpu_pct") or 0) >= 80:
         insights.append(f"CPU load is spiked at {tel['cpu_pct']}%.")
@@ -629,7 +629,7 @@ def _fallback_anticipation(ctx: dict[str, Any]) -> dict[str, Any]:
     if not insights:
         insights.append(f"Workspace is steady on '{title}' (CPU {tel.get('cpu_pct', '?')}%, RAM {tel.get('ram_pct', '?')}%).")
     if not next_steps:
-        next_steps.append("Ready for your next task — ask me to activate study mode, deep work, or multi-modal watch.")
+        next_steps.append("Ready for your next task â€” ask me to activate study mode, deep work, or multi-modal watch.")
 
     return {
         "situation": f"Working in {title}",
@@ -676,16 +676,16 @@ def _run_anticipation(goal: str, auto_execute: bool, player) -> str:
             if not tname:
                 continue
             st, msg = _safe_run_tool(player, tname, targs, allow_sensitive=False)
-            executed_lines.append(f"• {tname}: [{st}] {msg}")
+            executed_lines.append(f"â€¢ {tname}: [{st}] {msg}")
 
     lines = [
         f"SITUATION: {plan.get('situation', 'Active workspace')}",
         "",
         "ANTICIPATED NEEDS:",
-        *[f"  • {item}" for item in (plan.get("anticipated_needs") or [])],
+        *[f"  â€¢ {item}" for item in (plan.get("anticipated_needs") or [])],
         "",
         "RECOMMENDED NEXT STEPS:",
-        *[f"  • {item}" for item in (plan.get("recommended_actions") or [])],
+        *[f"  â€¢ {item}" for item in (plan.get("recommended_actions") or [])],
     ]
     if executed_lines:
         lines += ["", "AUTO-PREPARED:", *executed_lines]
@@ -697,7 +697,7 @@ def _run_anticipation(goal: str, auto_execute: bool, player) -> str:
     return spoken
 
 
-# ── Pillar 3: Universal Digital Control Engine ───────────────────────────────
+# â”€â”€ Pillar 3: Universal Digital Control Engine â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _dispatch_device(dev: dict[str, Any], payload_obj: Any, player) -> tuple[str, str]:
     """Send a verified command to a registered home/car/office/phone/PC device."""
@@ -780,8 +780,8 @@ def _execute_scene(scene_name: str, player) -> str:
         )
 
     done_n = sum(1 for _, st, _ in results if st == "done")
-    report = "\n".join(f"• {name}: [{st.upper()}] {msg}" for name, st, msg in results)
-    _ui_content(player, f"UNIVERSAL SCENE — {key.upper()}", report)
+    report = "\n".join(f"â€¢ {name}: [{st.upper()}] {msg}" for name, st, msg in results)
+    _ui_content(player, f"UNIVERSAL SCENE â€” {key.upper()}", report)
     return f"Scene '{key}' finished: {done_n} of {len(results)} actions verified."
 
 
@@ -798,8 +798,8 @@ def _universal_control(goal: str, device_name: str, payload_raw: str, player) ->
             except Exception:
                 payload_obj = {"command": payload_raw or goal or "trigger"}
             st, msg = _dispatch_device(dev, payload_obj, player)
-            _ui_content(player, f"DEVICE — {dev['name'].upper()}", f"Status: {st.upper()}\nDetail: {msg}")
-            return f"{dev['name']} ({dev.get('environment', 'digital')}): {st} — {msg}."
+            _ui_content(player, f"DEVICE â€” {dev['name'].upper()}", f"Status: {st.upper()}\nDetail: {msg}")
+            return f"{dev['name']} ({dev.get('environment', 'digital')}): {st} â€” {msg}."
 
     if not goal:
         return "Tell me what you want to control across your PC, home, car, phone, or office."
@@ -855,7 +855,7 @@ def _universal_control(goal: str, device_name: str, payload_raw: str, player) ->
 
     missing = str(plan.get("missing") or "").strip()
     lines = [f"COMMAND: {goal}", ""]
-    lines += [f"• {name}: [{st.upper()}] {msg}" for name, st, msg in outcomes]
+    lines += [f"â€¢ {name}: [{st.upper()}] {msg}" for name, st, msg in outcomes]
     if missing:
         lines += ["", f"NOTE: {missing}"]
     _ui_content(player, "UNIVERSAL CONTROL", "\n".join(lines))
@@ -869,7 +869,7 @@ def _universal_control(goal: str, device_name: str, payload_raw: str, player) ->
     return reply
 
 
-# ── Background Worker Helper (keeps run() fast per AGENTS.md) ────────────────
+# â”€â”€ Background Worker Helper (keeps run() fast per AGENTS.md) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _run_async_or_sync(player, label: str, work_fn, ack_msg: str) -> str:
     """If player exists, run heavy LLM/network work on a daemon thread and speak
@@ -882,16 +882,16 @@ def _run_async_or_sync(player, label: str, work_fn, ack_msg: str) -> str:
             res = str(work_fn() or "Done.")
             _ui_say(
                 player,
-                f"[STARK_CORE RESULT — {label}] {res} — Summarize this briefly to the user in their language.",
+                f"[STARK_CORE RESULT â€” {label}] {res} â€” Summarize this briefly to the user in their language.",
             )
         except Exception as exc:
-            _ui_log(player, f"ERR: stark_core ({label}) — {exc}")
+            _ui_log(player, f"ERR: stark_core ({label}) â€” {exc}")
 
     threading.Thread(target=_job, name=f"stark-{label}", daemon=True).start()
     return ack_msg
 
 
-# ── Main Plugin Entry Point ──────────────────────────────────────────────────
+# â”€â”€ Main Plugin Entry Point â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def run(parameters: dict, player=None, session_memory=None) -> str:
     try:
@@ -907,7 +907,7 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
         auto_exec = bool(params.get("auto_execute", False))
         interval = float(params.get("interval_sec") or 8.0)
 
-        # ── 1. Advanced Decision Making ──────────────────────────────────────
+        # â”€â”€ 1. Advanced Decision Making â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         if action in ("anticipate", "analyze", "decide", "predict"):
             return _run_async_or_sync(
                 player,
@@ -916,7 +916,7 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
                 "Analyzing your workspace, memory, and schedule to anticipate your next move.",
             )
 
-        # ── 2. Synchronous Multi-Modal Understanding ─────────────────────────
+        # â”€â”€ 2. Synchronous Multi-Modal Understanding â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         if action in ("watch_start", "start_watch", "multimodal_on"):
             return _WATCHER.start(player, interval_sec=interval)
 
@@ -928,7 +928,7 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
                 ctx = _build_full_context(goal or "Give a synchronized multi-modal situational update.")
                 prompt = (
                     "Combine the user's screen state, active app, hand/presence cues, system health, "
-                    "and recent conversation into a sharp 2-sentence Tony Stark style tactical status.\n"
+                    "and recent conversation into a sharp 2-sentence Maheshwar style tactical status.\n"
                     f"DATA:\n{json.dumps(ctx, ensure_ascii=False)[:2200]}"
                 )
                 txt = _gemini_text(prompt) or (
@@ -952,7 +952,7 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
                 "Syncing your screen, visual cues, and recent voice context now.",
             )
 
-        # ── 3. Universal Digital Control ─────────────────────────────────────
+        # â”€â”€ 3. Universal Digital Control â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         if action == "register_device":
             if not dev_name or not endpoint:
                 return "Please provide both device_name and endpoint (HTTP URL, MQTT host/topic, or tool name)."
@@ -982,7 +982,7 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
                 _ui_content(player, "UNIVERSAL DEVICE HUB", txt)
                 return f"No external devices registered yet. Built-in scenes ready: {', '.join(scenes)}."
             lines = [
-                f"• {d['name']} [{d.get('environment', 'digital')}] — {d['protocol']} → {d['endpoint']}"
+                f"â€¢ {d['name']} [{d.get('environment', 'digital')}] â€” {d['protocol']} â†’ {d['endpoint']}"
                 for d in devs.values()
             ]
             lines += ["", f"Scenes: {', '.join(scenes)}"]
@@ -1022,7 +1022,7 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
                 "Routing your universal control command across connected tools and devices.",
             )
 
-        # ── Status Overview ──────────────────────────────────────────────────
+        # â”€â”€ Status Overview â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         w = _WATCHER.status()
         state = _load_state()
         devs_n = len(state.get("devices", {}))

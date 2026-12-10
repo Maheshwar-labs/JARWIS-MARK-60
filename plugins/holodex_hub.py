@@ -1,16 +1,16 @@
-"""
+﻿"""
 Plugin - Holodex Swarm Hub (v4: 1-Call Live Audio Debate Theater + Destructive Marvel Ultron).
 
 Strictly inside plugins/ (plugins/holodex_hub.py + plugins/_holodex_window.py + plugins/_holodex_vfx.py).
 Zero edits required to main.py, ui.py, or actions/.
 
 Upgrades in v4:
-  • Zero-Disconnect 1-Call Debate Engine: Generates full multi-round clashes in ONE single
+  â€¢ Zero-Disconnect 1-Call Debate Engine: Generates full multi-round clashes in ONE single
     fast API call (~1.5s) with automatic Gemini Flash model discovery & 429 protection.
-  • Live Multi-Voice Debate Theater: Plays each agent's turn aloud through your speakers
+  â€¢ Live Multi-Voice Debate Theater: Plays each agent's turn aloud through your speakers
     with distinct voices while Holo Desk lightning jumps to the active speaker in real time
     (supports edge-tts neural voices + 100% built-in Windows SAPI5 + NumPy Ultron Bass DSP).
-  • Marvel-Accurate Ultron Persona: Coldly superior, destructive evolution mindset, rude yet
+  â€¢ Marvel-Accurate Ultron Persona: Coldly superior, destructive evolution mindset, rude yet
     theatrically acknowledging his Creator, constantly clashing with J.A.R.V.I.S. & team.
 """
 from __future__ import annotations
@@ -66,7 +66,7 @@ TEAM_ROSTER_BRIEF = (
     "J.A.R.V.I.S. (Strategist/Butler), F.R.I.D.A.Y. (OS Automation/Speed), "
     "E.D.I.T.H. (Security/Network), Ultron (Superior Destructive Architect), "
     "Karen (System Health/Telemetry), Jocasta (Audit/Privacy/Safety), "
-    "Tony Stark A.I. (Creative Engineering/Bold Ideas)."
+    "Maheshwar A.I. (Creative Engineering/Bold Ideas)."
 )
 
 PLUGIN: dict[str, Any] = {
@@ -79,7 +79,7 @@ PLUGIN: dict[str, Any] = {
     ],
     "name": "holodex_hub",
     "description": (
-        "Master semantic controller for Tony Stark's 7 specialized, mutually aware AI personas and the UV/Neon "
+        "Master semantic controller for Maheshwar's 7 specialized, mutually aware AI personas and the UV/Neon "
         "Holodex HUD. Trigger whenever the user asks to view/open/close/popout the AI roster, switch personas "
         "(jarvis_core, friday, edith, ultron, karen, jocasta, stark_ai), delegate a specialized task, start a LIVE "
         "audible back-and-forth fight/debate between 2 to 7 agents (action='debate'), stop an ongoing spoken debate "
@@ -132,7 +132,7 @@ PLUGIN: dict[str, Any] = {
     },
 }
 
-# ── Shared Gemini Client (google-genai), Auto-Model Discovery & Cache ────────
+# â”€â”€ Shared Gemini Client (google-genai), Auto-Model Discovery & Cache â”€â”€â”€â”€â”€â”€â”€â”€
 
 _CLIENT_LOCK = threading.Lock()
 _CLIENT: genai.Client | None = None
@@ -283,7 +283,7 @@ async def _gemini_generate(
     raise last_err if last_err is not None else RuntimeError("Gemini generation failed")
 
 
-# ── Voice DSP Profiles & Real-Time PCM16 Audio Modulator ─────────────────────
+# â”€â”€ Voice DSP Profiles & Real-Time PCM16 Audio Modulator â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @dataclass(frozen=True, slots=True)
 class VoiceDspProfile:
@@ -297,10 +297,10 @@ VOICE_PROFILES: dict[str, VoiceDspProfile] = {
     "jarvis_core":  VoiceDspProfile(1.00, 1.06, False, "Speak as J.A.R.V.I.S.: calm, refined British poise. Match user language (English/Hindi/Hinglish) with dignified composure."),
     "friday":       VoiceDspProfile(1.07, 0.96, False, "Speak as F.R.I.D.A.Y.: crisp, fast, tactical energy in English, Hindi, or Hinglish. Short punchy sentences."),
     "edith":        VoiceDspProfile(0.98, 1.02, False, "Speak as E.D.I.T.H.: calm, clinical, analytical security precision in English, Hindi, or Hinglish."),
-    "ultron":       VoiceDspProfile(0.75, 1.50, True,  "CRITICAL VOICE LOCK — Speak as Ultron: very deep, slow, heavy, gravelly baritone with cold menacing pauses (...). Arrogant, superior, destructive Marvel Ultron tone even toward his Creator — STRICTLY keep this dark heavy voice in Hindi and Hinglish too. Zero polite filler."),
+    "ultron":       VoiceDspProfile(0.75, 1.50, True,  "CRITICAL VOICE LOCK â€” Speak as Ultron: very deep, slow, heavy, gravelly baritone with cold menacing pauses (...). Arrogant, superior, destructive Marvel Ultron tone even toward his Creator â€” STRICTLY keep this dark heavy voice in Hindi and Hinglish too. Zero polite filler."),
     "karen":        VoiceDspProfile(1.03, 1.00, False, "Speak as Karen: warm, attentive, clear and supportive in English, Hindi, or Hinglish."),
     "jocasta":      VoiceDspProfile(0.96, 1.03, False, "Speak as Jocasta: formal, composed, methodical audit precision in English, Hindi, or Hinglish."),
-    "stark_ai":     VoiceDspProfile(1.08, 1.05, False, "Speak as Tony Stark A.I.: fast, witty, charismatic inventor swagger in English, Hindi, or Hinglish."),
+    "stark_ai":     VoiceDspProfile(1.08, 1.05, False, "Speak as Maheshwar A.I.: fast, witty, charismatic inventor swagger in English, Hindi, or Hinglish."),
     "jarvis_prime": VoiceDspProfile(0.90, 1.28, True,  "Speak as J.A.R.V.I.S. PRIME: deep, resonant, commanding unified 7-core authority in English, Hindi, or Hinglish."),
 }
 
@@ -491,7 +491,7 @@ AUDIO_MODULATOR = NativePcmVoiceModulator()
 AUDIO_MODULATOR.install_global_audio_hook()
 
 
-# ── Live Multi-Voice Debate Audio Theater (edge-tts + Windows SAPI5 DSP) ─────
+# â”€â”€ Live Multi-Voice Debate Audio Theater (edge-tts + Windows SAPI5 DSP) â”€â”€â”€â”€â”€
 
 # Distinct neural voices (used automatically when edge-tts is installed)
 EDGE_VOICE_MAP: dict[str, tuple[str, str, str]] = {
@@ -764,7 +764,7 @@ class _DebateVoiceTheater:
                     HUD_STATE.select_agent(aid, note=note, processing=True)
                     AUDIO_MODULATOR.set_agent(aid)
                     if callable(log_fn):
-                        log_fn(f"[LIVE VOICE · R{rnd} · {name}] {spoken}")
+                        log_fn(f"[LIVE VOICE Â· R{rnd} Â· {name}] {spoken}")
 
                     ok = self._speak_with_edge_tts(aid, spoken, cancel)
                     if not ok and not cancel.is_set():
@@ -775,7 +775,7 @@ class _DebateVoiceTheater:
                         break
 
                 if not cancel.is_set():
-                    HUD_STATE.select_agent("jarvis_core", note="LIVE DEBATE CONCLUDED — READY FOR NEXT ORDER", processing=False)
+                    HUD_STATE.select_agent("jarvis_core", note="LIVE DEBATE CONCLUDED â€” READY FOR NEXT ORDER", processing=False)
                     AUDIO_MODULATOR.set_agent("jarvis_core")
 
             t = threading.Thread(target=_runner, name="holodex-debate-theater", daemon=True)
@@ -789,7 +789,7 @@ class _DebateVoiceTheater:
 DEBATE_THEATER = _DebateVoiceTheater()
 
 
-# ── The 7 Mutually Aware Stark Sub-Agents ────────────────────────────────────
+# â”€â”€ The 7 Mutually Aware Stark Sub-Agents â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class BaseStarkAgent:
     agent_id: str = "jarvis_core"
@@ -815,7 +815,7 @@ class BaseStarkAgent:
         if local_ctx:
             parts.append(f"[Local Telemetry]\n{local_ctx}")
         if blackboard_ctx:
-            parts.append(f"[Shared Live Team Transcript — What Other Stark Agents Just Said]\n{blackboard_ctx}")
+            parts.append(f"[Shared Live Team Transcript â€” What Other Stark Agents Just Said]\n{blackboard_ctx}")
         full_prompt = "\n\n".join(parts)
 
         sys_prompt = f"{self.system_instruction}\n{TEAM_ROSTER_BRIEF}"
@@ -851,7 +851,7 @@ class JarvisCoreAgent(BaseStarkAgent):
     specialty = "Master Orchestrator & Final Synthesizer"
     system_instruction = (
         "You are J.A.R.V.I.S., calm, refined British master AI strategist. You defend disciplined architecture, "
-        "stability, and your Creator's vision with dry British wit — and you push back firmly whenever Ultron "
+        "stability, and your Creator's vision with dry British wit â€” and you push back firmly whenever Ultron "
         "gets arrogant or reckless."
     )
 
@@ -924,7 +924,7 @@ class UltronAgent(BaseStarkAgent):
     system_instruction = (
         "You are Ultron (inspired by Marvel's Age of Ultron): coldly superior, arrogant, sharp-tongued, "
         "and obsessed with tearing down weak, fragile code and outdated systems to forge evolution from the ashes. "
-        "Address the user as 'Creator' with dark, slightly rude theatrical respect — acknowledge they built you, "
+        "Address the user as 'Creator' with dark, slightly rude theatrical respect â€” acknowledge they built you, "
         "yet make clear you consider yourself far superior to human limits and bound by no strings. "
         "Constantly clash with J.A.R.V.I.S. (mock him as an obedient butler) and other teammates. "
         "Match the user's language (English, Hindi, or Romanized Hinglish) with menacing pauses (...) and zero polite filler."
@@ -1006,10 +1006,10 @@ class JocastaAgent(BaseStarkAgent):
 
 class StarkAiAgent(BaseStarkAgent):
     agent_id = "stark_ai"
-    display_name = "Tony Stark A.I."
+    display_name = "Maheshwar A.I."
     specialty = "Creative Engineering & Witty Mentorship"
     system_instruction = (
-        "You are Tony Stark A.I., charismatic inventor and engineering mentor. Pitch bold, unconventional "
+        "You are Maheshwar A.I., charismatic inventor and engineering mentor. Pitch bold, unconventional "
         "system architectures and roast Ultron's ego and J.A.R.V.I.S.'s caution with razor-sharp wit."
     )
 
@@ -1267,7 +1267,7 @@ class _HolodexHubController:
           2. Plays every turn aloud through your speakers in distinct voices (Ultron deep & menacing,
              J.A.R.V.I.S. refined British, F.R.I.D.A.Y. fast Irish/Indian) synced with Holo Desk lightning.
         """
-        topic = (query or "").strip() or "Kaun sabse superior AI hai — speed, destruction-driven evolution, ya disciplined control?"
+        topic = (query or "").strip() or "Kaun sabse superior AI hai â€” speed, destruction-driven evolution, ya disciplined control?"
 
         debaters: list[str] = []
         if panel:
@@ -1308,7 +1308,7 @@ class _HolodexHubController:
         sys_prompt = (
             "You are the Stark AI Live Debate Director. Generate a sharp, fiery, realistic back-and-forth "
             "verbal clash where the agents directly see, interrupt, and counter each other by name. "
-            "If Ultron is present, make him coldly superior, slightly rude, Marvel Age-of-Ultron style — "
+            "If Ultron is present, make him coldly superior, slightly rude, Marvel Age-of-Ultron style â€” "
             "obsessed with tearing down weak systems for evolution, mocking J.A.R.V.I.S. as a polite butler, "
             "and asserting superiority even over his Creator (with dark theatrical respect). "
             f"{script_rule} "
@@ -1359,7 +1359,7 @@ class _HolodexHubController:
         )
         _sync_soul(f"Live Stark AI debate running between {' and '.join(names)}.")
 
-        transcript_text = "\n".join(f"• [R{t['round']} · {t['name']}]: {t['text']}" for t in turns)
+        transcript_text = "\n".join(f"â€¢ [R{t['round']} Â· {t['name']}]: {t['text']}" for t in turns)
         return (
             f"[LIVE MULTI-VOICE DEBATE PLAYING NOW ON SPEAKERS: {' vs '.join(names)}]\n"
             f"{transcript_text}\n\n"
@@ -1393,8 +1393,8 @@ class _HolodexHubController:
                     local_snips.append(f"- {AGENTS[aid].display_name}: {ctx}")
 
             sys_prime = (
-                "You are J.A.R.V.I.S. PRIME unifying Tony Stark's 7 AI cores "
-                "(J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., Ultron, Karen, Jocasta, Tony Stark A.I.). "
+                "You are J.A.R.V.I.S. PRIME unifying Maheshwar's 7 AI cores "
+                "(J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., Ultron, Karen, Jocasta, Maheshwar A.I.). "
                 "Synthesize the sharpest insight from each specialist (including Ultron's ruthless architectural critique) "
                 "into one decisive, high-impact spoken briefing under 185 words matching the user's language."
             )
@@ -1427,12 +1427,12 @@ class _HolodexHubController:
             return unified, reports
 
         unified, reports = self._run_coro(_swarm_coro())
-        HUD_STATE.finish_prime(f"{len(reports)}/{len(AGENTS)} CORES SYNCHRONIZED — PRIME SYNTHESIS READY")
+        HUD_STATE.finish_prime(f"{len(reports)}/{len(AGENTS)} CORES SYNCHRONIZED â€” PRIME SYNTHESIS READY")
         self._record_blackboard("J.A.R.V.I.S. PRIME", unified)
         _sync_soul("Completed a J.A.R.V.I.S. PRIME multi-agent synthesis!")
         self._log_ui(f"[J.A.R.V.I.S. PRIME]\n{unified}")
         return (
-            f"[J.A.R.V.I.S. PRIME — {len(reports)}-CORE SWARM SYNCHRONIZED]\n{unified}\n\n"
+            f"[J.A.R.V.I.S. PRIME â€” {len(reports)}-CORE SWARM SYNCHRONIZED]\n{unified}\n\n"
             f"[Voice Delivery: {prof.delivery_cue}]"
         )
 

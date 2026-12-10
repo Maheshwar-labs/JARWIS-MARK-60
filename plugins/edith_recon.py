@@ -1,14 +1,14 @@
-"""
-Plugin - E.D.I.T.H. (Even Dead, I'm The Hero — Tactical OSINT, Phishing & Link Intelligence).
+﻿"""
+Plugin - E.D.I.T.H. (Even Dead, I'm The Hero â€” Tactical OSINT, Phishing & Link Intelligence).
 
 Strictly inside plugins/ (zero edits to main.py or ui.py).
 100% Python 3.13 stdlib (zero extra pip packages).
 
 Capabilities:
-  • scan_url     : Unshortens URLs, traces redirect chains, checks SSL & phishing red flags (0-100 Safety Score).
-  • domain_recon : DNS/IP resolution, SSL cert expiry/issuer, HTTP security headers audit & TCP latency.
-  • port_probe   : Fast concurrent socket probe on common service ports (80, 443, 22, 8080, etc.).
-  • ip_trace     : Public IP/Domain tactical geolocation & ISP/ASN lookup.
+  â€¢ scan_url     : Unshortens URLs, traces redirect chains, checks SSL & phishing red flags (0-100 Safety Score).
+  â€¢ domain_recon : DNS/IP resolution, SSL cert expiry/issuer, HTTP security headers audit & TCP latency.
+  â€¢ port_probe   : Fast concurrent socket probe on common service ports (80, 443, 22, 8080, etc.).
+  â€¢ ip_trace     : Public IP/Domain tactical geolocation & ISP/ASN lookup.
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ COMMON_PORTS: list[tuple[int, str]] = [
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) EDITH-Tactical-Recon/1.0"
 
 VOICE_CUE = (
-    "[Voice Delivery: Speak as E.D.I.T.H. from Tony Stark's tactical glasses — crisp, calm, "
+    "[Voice Delivery: Speak as E.D.I.T.H. from Maheshwar's tactical glasses â€” crisp, calm, "
     "intelligent HUD precision ('Target acquired.', 'Link analysis complete.'). "
     "Match the user's language (English, Hindi, or Hinglish) concisely.]"
 )
@@ -135,7 +135,7 @@ def _scan_url(raw_url: str) -> str:
     in_host = (parsed_in.hostname or "").lower()
 
     if in_host in SHORTENERS:
-        flags.append(f"Shortened URL ({in_host}) — tracing real destination.")
+        flags.append(f"Shortened URL ({in_host}) â€” tracing real destination.")
 
     tracer = _TraceRedirectHandler()
     opener = build_opener(tracer)
@@ -209,7 +209,7 @@ def _scan_url(raw_url: str) -> str:
     if flags:
         lines.append("Flags:\n" + "\n".join(f"  ! {f}" for f in flags))
     else:
-        lines.append("Flags: None — clean link profile.")
+        lines.append("Flags: None â€” clean link profile.")
     lines.append(VOICE_CUE)
     return "\n".join(lines)
 

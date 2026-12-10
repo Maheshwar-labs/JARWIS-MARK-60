@@ -1,15 +1,14 @@
 {
-  "identity": {},
+  "identity": {
+    "name": {
+      "value": "Maheshwar",
+      "updated": "2026-12-10"
+    }
+  },
   "preferences": {},
   "projects": {},
   "relationships": {},
   "wishes": {},
   "notes": {},
-  "sessions": [
-    {
-      "date": "2026-12-10",
-      "summary": "The user received an update on current time and news, specifically regarding Microsoft's stance on AI risks. They also had a Sanskrit message sent to their phone, following earlier assistance with messaging.",
-      "language": "English"
-    }
-  ]
+  "sessions": []
 }
