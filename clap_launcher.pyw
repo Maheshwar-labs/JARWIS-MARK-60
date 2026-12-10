@@ -14,12 +14,12 @@ sys.path.insert(0, str(ROOT))
 RATE, BLOCK = 16000, 512                  # 32 ms per block
 
 # ---- tuning (check with --test) ----
-MIN_HF = 0.45          # share of energy above 1.5 kHz (door slam is low)
-MAX_TAIL = 0.40        # sound must die fast (speech/music do not)
-GAP = (0.16, 0.80)     # seconds between the two hits
-KEY_QUIET = 0.8        # ignore claps this long around keyboard / mouse use
-WAKE_SCORE = 0.5       # openwakeword "hey jarvis"
-VOSK_CONF = 0.80
+MIN_HF = 0.42
+MAX_TAIL = 0.36
+GAP = (0.15, 0.76)
+KEY_QUIET = 0.8
+WAKE_SCORE = 0.5
+VOSK_CONF = 0.78
 PHRASES = ("hey jarvis", "wake up jarvis")
 TEST = "--test" in sys.argv
 
@@ -67,179 +67,105 @@ class Profile:
         self.save()
 
 class ClapDetector:
-    """2 short, bright, similar impulses = trigger. A 3rd one cancels."""
     def __init__(self, profile=None):
-        self.profile = profile or Profile()
-        self.learn = None                       # list while training
+        self.profile, self.learn = profile or Profile(), None
         self._freqs = np.fft.rfftfreq(512, 1.0 / RATE).astype(np.float32)
         self._low_mask = (self._freqs >= 80) & (self._freqs < 800)
         self._mid_mask = (self._freqs >= 800) & (self._freqs < 2500)
         self._high_mask = (self._freqs >= 2500) & (self._freqs <= 7500)
         self._valid_mask = self._freqs >= 80
         self._win = np.hanning(512).astype(np.float32)
-        self.floor = 0.005
-        self.prev = deque(maxlen=3)
-        self.cap = None
-        self.hits = []
-        self.key_at = -9.0
-
+        self._bg_mag = np.full(257, 1e-4, dtype=np.float32)
+        self.floor, self.prev, self.cap, self.hits, self.key_at = 0.005, deque(maxlen=3), None, [], -9.0
     def feed(self, x, now, key=False):
-        if key:
-            self.key_at, self.hits, self.cap = now, [], None
-        rms = float(np.sqrt(np.mean(x * x)))
-        peak = float(np.max(np.abs(x)))
+        if key: self.key_at, self.hits, self.cap = now, [], None
+        rms, peak = float(np.sqrt(np.mean(x * x))), float(np.max(np.abs(x)))
         if self.cap is not None:
             self.cap.append(x.copy())
             if len(self.cap) == 5:
-                blocks, self.cap = self.cap, None
-                self._judge(blocks, now - 4 * BLOCK / RATE)
-        elif (peak >= max(PRESETS[self.profile.data["sensitivity"]][0], self.floor * 6) and now - self.key_at > KEY_QUIET
-              and (not self.prev or min(self.prev) < peak * 0.12)):
+                blocks, self.cap = self.cap, None; self._judge(blocks, now - 4 * BLOCK / RATE)
+        elif (peak >= max(PRESETS[self.profile.data["sensitivity"]][0], self.floor * 5.8) and now - self.key_at > KEY_QUIET and (not self.prev or min(self.prev) < peak * 0.14)):
             self.cap = [x.copy()]
         else:
             self.floor = min(0.05, 0.97 * self.floor + 0.03 * rms)
+            if x.size == 512: self._bg_mag = 0.94 * self._bg_mag + 0.06 * np.abs(np.fft.rfft((x - float(np.mean(x))) * self._win)).astype(np.float32)
         self.prev.append(rms)
-        # wait after hit 2, so a 3rd knock or a key press can cancel it
         if self.hits and self.cap is None and now - self.hits[-1][0] > GAP[1] + 0.05:
             hits, self.hits = self.hits, []
             if len(hits) == 2:
-                (t1, p1, c1), (t2, p2, c2) = hits
-                if TEST: log(dict(gap=round(t2-t1,2),level=round(max(p1,p2)/min(p1,p2),1),freqdiff=round(abs(c1-c2)/max(c1,c2),2)))
-                if (GAP[0] <= t2 - t1 <= GAP[1] and max(p1, p2) / min(p1, p2) < 6.0
-                        and abs(c1 - c2) / max(c1, c2) < 0.65):
-                    return "chutki" if (c1 + c2) / 2 > 3000 else "clap"
+                (t1, p1, c1, k1), (t2, p2, c2, k2) = hits
+                if TEST: log(dict(gap=round(t2-t1,2), level=round(max(p1,p2)/min(p1,p2),1), freqdiff=round(abs(c1-c2)/max(c1,c2),2)))
+                if (GAP[0] <= t2 - t1 <= GAP[1] and max(p1, p2) / min(p1, p2) < 4.2 and abs(c1 - c2) / max(c1, c2) < 0.48):
+                    return "chutki" if (k1 == k2 == "chutki" or (c1 + c2) / 2 > 2900) else "clap"
         return None
 
     def _judge(self, blocks, t):
-        sig = np.concatenate(blocks)
-        i = int(np.argmax(np.abs(sig)))
+        sig = np.concatenate(blocks); i = int(np.argmax(np.abs(sig)))
         seg = sig[max(0, i - 128): max(0, i - 128) + 1024]
-        power = np.abs(np.fft.rfft(seg, 1024)) ** 2
-        f = np.fft.rfftfreq(1024, 1 / RATE)
-        total = float(power[f > 40].sum()) + 1e-12
-        hf = float(power[f > 1500].sum()) / total
+        power = np.abs(np.fft.rfft(seg, 1024)) ** 2; f = np.fft.rfftfreq(1024, 1 / RATE)
+        total = float(power[f > 40].sum()) + 1e-12; hf = float(power[f > 1500].sum()) / total
         centroid = float((f * power)[f > 40].sum()) / total
-        level = [float(np.sqrt(np.mean(b * b))) for b in blocks]
-        tail = max(level[3:]) / (max(level[:3]) + 1e-9)
-        peak = float(np.abs(sig).max())
-        start = max(0, i - 64)
-        feats = self._extract_features(sig[start:start + 512])
-        score, _ = self._score_impulse(feats)
-        ok = (hf >= MIN_HF and tail <= MAX_TAIL
-              and score >= PRESETS[self.profile.data["sensitivity"]][1])
-        ok = ok or (peak >= 0.5 and hf >= 0.12 and centroid >= 900 and tail <= 0.25 and score >= 0.40)
-        if TEST:
-            log(f"impulse {'OK ' if ok else 'NO '} peak={peak:.2f} hf={hf:.2f} "
-                f"score={score:.2f} tail={tail:.2f} freq={centroid:.0f}")
+        level = [float(np.sqrt(np.mean(b * b))) for b in blocks]; tail = max(level[3:]) / (max(level[:3]) + 1e-9)
+        peak = float(np.abs(sig).max()); start = max(0, i - 64); feats = self._extract_features(sig[start:start + 512])
+        score, kind = self._score_impulse(feats)
+        ok = (hf >= MIN_HF and tail <= MAX_TAIL and score >= PRESETS[self.profile.data["sensitivity"]][1])
+        ok = ok or (peak >= 0.48 and hf >= 0.14 and centroid >= 950 and tail <= 0.25 and feats["tkeo"] >= 16.0 and score >= 0.42)
+        if TEST: log(f"impulse {'OK ' if ok else 'NO '} peak={peak:.2f} hf={hf:.2f} score={score:.2f} tail={tail:.2f} freq={centroid:.0f} tkeo={feats['tkeo']:.1f} flux={feats['flux']:.1f}")
         if self.learn is not None:
             if ok: self.learn.append(feats)
             return
-        if ok: self.hits.append((t, peak, centroid))
+        if ok: self.hits.append((t, peak, centroid, kind))
         else: self.hits = []
-
-    def _extract_features(self, x: np.ndarray) -> dict[str, float]:
+    def _extract_features(self, x):
         if x.size != 512:
-            buf = np.zeros(512, dtype=np.float32)
-            n = min(512, x.size)
-            buf[:n] = x[:n]
-            x = buf
-
-        peak = float(np.max(np.abs(x)))
-        rms = float(np.sqrt(np.mean(x * x)) + 1e-7)
-        crest = peak / rms
-
-        xc = x - float(np.mean(x))
-        m2 = float(np.mean(xc * xc)) + 1e-12
-        m4 = float(np.mean(xc * xc * xc * xc))
-        kurtosis = min(60.0, m4 / (m2 * m2))
-
-        abs_x = np.abs(x)
-        peak_idx = int(np.argmax(abs_x))
-        above_15 = np.where(abs_x[:peak_idx + 1] >= (0.15 * peak))[0]
-        rise_samples = max(1, peak_idx - int(above_15[0])) if len(above_15) > 0 else 1
-        attack = min(1.0, (peak / rise_samples) * 8.0)
-
-        signs = np.signbit(x)
-        zcr = float(np.mean(signs[1:] != signs[:-1]))
-
-        mag = np.abs(np.fft.rfft(xc * self._win)) + 1e-8
-        v_mag = mag[self._valid_mask]
-        v_freqs = self._freqs[self._valid_mask]
-        mag_sum = float(np.sum(v_mag))
-
-        centroid_khz = float(np.sum(v_freqs * v_mag) / mag_sum) / 1000.0
-        geo_mean = float(np.exp(np.mean(np.log(v_mag))))
-        flatness = geo_mean / (float(np.mean(v_mag)) + 1e-8)
-
-        lo = float(np.sum(mag[self._low_mask]))
-        mid = float(np.sum(mag[self._mid_mask]))
-        hi = float(np.sum(mag[self._high_mask]))
-        tot = lo + mid + hi + 1e-7
-        hf_ratio = (0.4 * mid + hi) / tot
-
-        return {
-            "peak": peak, "rms": rms, "crest": crest, "kurtosis": kurtosis,
-            "attack": attack, "zcr": zcr, "centroid_khz": centroid_khz,
-            "flatness": flatness, "hf_ratio": hf_ratio,
-        }
-
-    def _template_similarity(self, f: dict[str, float], tpl: dict[str, float]) -> float:
-        scales = {"crest": 2.5, "kurtosis": 15.0, "centroid_khz": 2.0, "flatness": 0.25, "hf_ratio": 0.45}
-        diffs = [abs(float(f[k]) - float(tpl[k])) / sc for k, sc in scales.items() if k in tpl and k in f]
-        if not diffs:
-            return 0.0
-        dist = sum(diffs) / len(diffs)
-        return max(-0.08, min(0.14, 0.14 - 0.12 * dist))
-
-    def _score_impulse(self, f: dict[str, float]) -> tuple[float, str]:
-        s_hf = min(1.0, max(0.0, (f["hf_ratio"] - 0.22) / 0.45))
-        s_crest = min(1.0, max(0.0, (f["crest"] - 2.2) / 2.2))
-        s_kurt = min(1.0, max(0.0, (f["kurtosis"] - 5.0) / 18.0))
-        s_cent = min(1.0, max(0.0, (f["centroid_khz"] - 1.0) / 2.2))
-        s_flat = min(1.0, max(0.0, (f["flatness"] - 0.04) / 0.25))
-        s_att = min(1.0, max(0.0, f["attack"]))
-
-        score = 0.26 * s_hf + 0.22 * s_crest + 0.18 * s_kurt + 0.14 * s_cent + 0.10 * s_flat + 0.10 * s_att
-        imp_type = "chutki" if f["centroid_khz"] >= 2.6 else "clap"
+            buf = np.zeros(512, dtype=np.float32); buf[:min(512, x.size)] = x[:min(512, x.size)]; x = buf
+        peak = float(np.max(np.abs(x))); rms = float(np.sqrt(np.mean(x * x)) + 1e-7); crest = peak / rms
+        xc = x - float(np.mean(x)); m2 = float(np.mean(xc * xc)) + 1e-12; kurtosis = min(60.0, float(np.mean(xc ** 4)) / (m2 * m2))
+        tk = np.abs(xc[1:-1] * xc[1:-1] - xc[:-2] * xc[2:]); tkeo = min(150.0, float(np.max(tk) / (np.mean(tk) + 1e-9)))
+        ax = np.abs(x); pi = int(np.argmax(ax)); a15 = np.where(ax[:pi + 1] >= 0.15 * peak)[0]
+        attack = min(1.0, (peak / max(1, pi - int(a15[0]) if len(a15) else 1)) * 8.0)
+        mag = np.abs(np.fft.rfft(xc * self._win)) + 1e-8; vm, vf = mag[self._valid_mask], self._freqs[self._valid_mask]
+        cent = float(np.sum(vf * vm) / float(np.sum(vm))) / 1000.0
+        flat = float(np.exp(np.mean(np.log(vm)))) / (float(np.mean(vm)) + 1e-8)
+        lo, mid, hi = float(np.sum(mag[self._low_mask])), float(np.sum(mag[self._mid_mask])), float(np.sum(mag[self._high_mask]))
+        flux = min(40.0, float(np.sum(np.maximum(0.0, mag - self._bg_mag)) / (float(np.sum(self._bg_mag)) + 1e-6)))
+        return dict(peak=peak, rms=rms, crest=crest, kurtosis=kurtosis, attack=attack, centroid_khz=cent, flatness=flat, hf_ratio=(0.4*mid+hi)/(lo+mid+hi+1e-7), tkeo=tkeo, flux=flux)
+    def _template_similarity(self, f, tpl):
+        sc = dict(crest=2.5, kurtosis=15.0, centroid_khz=2.0, flatness=0.25, hf_ratio=0.45, tkeo=35.0)
+        d = [abs(float(f[k]) - float(tpl[k])) / v for k, v in sc.items() if k in tpl and k in f]
+        return 0.0 if not d else max(-0.08, min(0.15, 0.15 - 0.12 * (sum(d) / len(d))))
+    def _score_impulse(self, f):
+        c = lambda v, lo, sp: min(1.0, max(0.0, (v - lo) / sp))
+        score = (0.22*c(f["hf_ratio"],0.22,0.45) + 0.18*c(f["crest"],2.2,2.2) + 0.14*c(f["kurtosis"],5.0,18.0) + 0.12*c(f["centroid_khz"],1.0,2.2) + 0.08*c(f["flatness"],0.04,0.25) + 0.08*c(f["attack"],0.0,1.0) + 0.10*c(f["tkeo"],12.0,45.0) + 0.08*c(f["flux"],2.0,12.0))
+        kind = "chutki" if f["centroid_khz"] >= 2.6 else "clap"
         if self.profile:
-            best_bonus = 0.0
-            for slot, label in (("clap_template", "clap"), ("snap_template", "chutki")):
+            best = 0.0
+            for slot, lbl in (("clap_template", "clap"), ("snap_template", "chutki")):
                 tpl = self.profile.data.get(slot)
                 if isinstance(tpl, dict):
                     b = self._template_similarity(f, tpl)
-                    if b > best_bonus:
-                        best_bonus = b
-                        imp_type = label
-            score = min(1.0, max(0.0, score + best_bonus))
-        return round(score, 3), imp_type
+                    if b > best: best, kind = b, lbl
+            score = min(1.0, max(0.0, score + best))
+        return round(score, 3), kind
 
 class VoiceWake:
-    """Both phrases, offline. openwakeword = 'hey jarvis', Vosk = both."""
     def __init__(self, on_wake):
-        self.on_wake, self.q = on_wake, queue.Queue(maxsize=100)
-        self.oww = self.vosk = None
+        self.on_wake, self.q, self._vosk_until, self.oww, self.vosk = on_wake, queue.Queue(maxsize=100), 0.0, None, None
         try:
             from openwakeword.model import Model
-            self.oww = Model(wakeword_models=["hey_jarvis"], inference_framework="onnx")
-        except Exception as e:
-            log(f"openwakeword off: {e!r}")
+            try: self.oww = Model(wakeword_models=["hey_jarvis"], vad_threshold=0.5, inference_framework="onnx")
+            except Exception: self.oww = Model(wakeword_models=["hey_jarvis"], inference_framework="onnx")
+        except Exception as e: log(f"openwakeword off: {e!r}")
         try:
-            import vosk
-            vosk.SetLogLevel(-1)
-            self.vosk = vosk.KaldiRecognizer(vosk.Model(lang="en-us"), RATE,
-                                             json.dumps([*PHRASES, "[unk]"]))
+            import vosk; vosk.SetLogLevel(-1)
+            self.vosk = vosk.KaldiRecognizer(vosk.Model(lang="en-us"), RATE, json.dumps([*PHRASES, "[unk]"]))
             self.vosk.SetWords(True)
-        except Exception as e:
-            log(f"vosk off ('wake up jarvis' will not work): {e!r}")
+        except Exception as e: log(f"vosk off: {e!r}")
         threading.Thread(target=self._run, daemon=True).start()
-
     def feed(self, pcm):
         try: self.q.put_nowait(pcm)
         except queue.Full: pass
-
-    def reset(self):
-        self.feed(None)
-
+    def reset(self): self.feed(None)
     def _run(self):
         buf = np.zeros(0, np.int16)
         while True:
@@ -253,22 +179,18 @@ class VoiceWake:
                 if self.oww:
                     buf = np.concatenate([buf, pcm])
                     while len(buf) >= 1280:
-                        score = max(self.oww.predict(buf[:1280]).values())
-                        buf = buf[1280:]
-                        if score >= WAKE_SCORE:
-                            self.oww.reset()
-                            self.on_wake("hey jarvis")
-                if self.vosk and self.vosk.AcceptWaveform(pcm.tobytes()):
+                        sc = max(self.oww.predict(buf[:1280]).values()); buf = buf[1280:]
+                        if sc >= WAKE_SCORE: self.oww.reset(); self.on_wake("hey jarvis")
+                now = time.monotonic()
+                if float(np.sqrt(np.mean(pcm.astype(np.float32) ** 2))) > 260.0: self._vosk_until = now + 0.9
+                if self.vosk and now <= self._vosk_until and self.vosk.AcceptWaveform(pcm.tobytes()):
                     words = json.loads(self.vosk.Result()).get("result", [])
                     if TEST and words: log(dict(heard=[list(w.values()) for w in words]))
-                    for p in PHRASES:
-                        tail = words[-len(p.split()):]
-                        if ([w["word"] for w in tail] == p.split()
-                                and min(w["conf"] for w in tail) >= VOSK_CONF):
-                            self.on_wake(p)
-                            break
-            except Exception as e:
-                log(f"voice error: {e!r}")
+                    for ph in PHRASES:
+                        tail = words[-len(ph.split()):]
+                        if [w["word"] for w in tail] == ph.split() and min(w["conf"] for w in tail) >= VOSK_CONF:
+                            self.on_wake(ph); break
+            except Exception as e: log(f"voice error: {e!r}")
 
 def jarvis_running(skip=0) -> bool:
     import psutil
