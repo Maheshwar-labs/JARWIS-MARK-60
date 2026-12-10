@@ -18,8 +18,8 @@ MIN_HF = 0.42
 MAX_TAIL = 0.36
 GAP = (0.15, 0.76)
 KEY_QUIET = 0.8
-WAKE_SCORE = 0.5
-VOSK_CONF = 0.78
+WAKE_SCORE = 0.30
+VOSK_CONF = 0.60
 PHRASES = ("hey jarvis", "wake up jarvis")
 TEST = "--test" in sys.argv
 
@@ -150,11 +150,10 @@ class ClapDetector:
 
 class VoiceWake:
     def __init__(self, on_wake):
-        self.on_wake, self.q, self._vosk_until, self.oww, self.vosk = on_wake, queue.Queue(maxsize=100), 0.0, None, None
+        self.on_wake, self.q, self._last_wake, self.oww, self.vosk = on_wake, queue.Queue(maxsize=100), 0.0, None, None
         try:
             from openwakeword.model import Model
-            try: self.oww = Model(wakeword_models=["hey_jarvis"], vad_threshold=0.5, inference_framework="onnx")
-            except Exception: self.oww = Model(wakeword_models=["hey_jarvis"], inference_framework="onnx")
+            self.oww = Model(wakeword_models=["hey_jarvis"], inference_framework="onnx")
         except Exception as e: log(f"openwakeword off: {e!r}")
         try:
             import vosk; vosk.SetLogLevel(-1)
@@ -166,6 +165,13 @@ class VoiceWake:
         try: self.q.put_nowait(pcm)
         except queue.Full: pass
     def reset(self): self.feed(None)
+    def _fire(self, phrase):
+        now = time.monotonic()
+        if now - self._last_wake < 1.5: return
+        self._last_wake = now
+        if self.oww: self.oww.reset()
+        if self.vosk: self.vosk.Reset()
+        self.on_wake(phrase)
     def _run(self):
         buf = np.zeros(0, np.int16)
         while True:
@@ -180,16 +186,21 @@ class VoiceWake:
                     buf = np.concatenate([buf, pcm])
                     while len(buf) >= 1280:
                         sc = max(self.oww.predict(buf[:1280]).values()); buf = buf[1280:]
-                        if sc >= WAKE_SCORE: self.oww.reset(); self.on_wake("hey jarvis")
-                now = time.monotonic()
-                if float(np.sqrt(np.mean(pcm.astype(np.float32) ** 2))) > 260.0: self._vosk_until = now + 0.9
-                if self.vosk and now <= self._vosk_until and self.vosk.AcceptWaveform(pcm.tobytes()):
-                    words = json.loads(self.vosk.Result()).get("result", [])
-                    if TEST and words: log(dict(heard=[list(w.values()) for w in words]))
-                    for ph in PHRASES:
-                        tail = words[-len(ph.split()):]
-                        if [w["word"] for w in tail] == ph.split() and min(w["conf"] for w in tail) >= VOSK_CONF:
-                            self.on_wake(ph); break
+                        if sc >= WAKE_SCORE: self._fire("hey jarvis")
+                if self.vosk:
+                    if self.vosk.AcceptWaveform(pcm.tobytes()):
+                        words = json.loads(self.vosk.Result()).get("result", [])
+                        if TEST and words: log(dict(heard=[list(w.values()) for w in words]))
+                        for ph in PHRASES:
+                            tail = words[-len(ph.split()):]
+                            if [w["word"] for w in tail] == ph.split() and min(w["conf"] for w in tail) >= VOSK_CONF:
+                                self._fire(ph); break
+                    else:
+                        part = json.loads(self.vosk.PartialResult()).get("partial", "")
+                        for ph in PHRASES:
+                            if ph in part:
+                                if TEST: log(f"instant-partial: {part!r}")
+                                self._fire(ph); break
             except Exception as e: log(f"voice error: {e!r}")
 
 def jarvis_running(skip=0) -> bool:
