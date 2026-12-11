@@ -758,6 +758,29 @@ def set_startup(enable: bool):
 
 
 # ── Main Launcher Application ────────────────────────────────────────────────
+def _bring_to_front(pid):
+    if os.name != 'nt': return
+    u32 = ctypes.windll.user32
+    WNDENUMPROC = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+    for _ in range(40):
+        time.sleep(0.25)
+        found = []
+        def _cb(hwnd, _lp):
+            if u32.IsWindowVisible(hwnd):
+                wpid = ctypes.c_ulong()
+                u32.GetWindowThreadProcessId(hwnd, ctypes.byref(wpid))
+                if wpid.value == pid: found.append(hwnd)
+            return True
+        u32.EnumWindows(WNDENUMPROC(_cb), 0)
+        if found:
+            u32.AllowSetForegroundWindow(pid)
+            for h in found:
+                u32.ShowWindow(h, 9)
+                u32.SetWindowPos(h, -1, 0, 0, 0, 0, 3)
+                u32.SetWindowPos(h, -2, 0, 0, 0, 0, 3)
+                u32.SetForegroundWindow(h)
+            return
+
 class LauncherApp:
     def __init__(self):
         self.profile = Profile()
@@ -799,14 +822,14 @@ class LauncherApp:
         try:
             flags = 0
             if os.name == "nt":
-                flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
+                flags = subprocess.CREATE_NEW_PROCESS_GROUP
             proc = subprocess.Popen(
                 [py, str(MAIN_SCRIPT)],
                 cwd=str(ROOT),
                 creationflags=flags,
                 close_fds=True,
             )
-            self.tracker.register_pid(proc.pid)
+            self.tracker.register_pid(proc.pid); threading.Thread(target=_bring_to_front, args=(proc.pid,), daemon=True).start()
             log(f"Launched Jarvis main.py (PID {proc.pid})")
         except Exception as e:
             log(f"Launch error: {e!r}")
