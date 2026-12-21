@@ -272,3 +272,31 @@ class TaskTools:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
         return outcome.done("write_file", saved=str(target), bytes=target.stat().st_size)
+# === JARVIS_MARK60_GATEWAY_HOOK ===
+try:
+    if "mcp_gateway" not in KNOWN:
+        KNOWN = tuple(KNOWN) + ("mcp_gateway", "paper_trade")
+    _orig_tasktools_declarations = TaskTools.declarations
+    _orig_tasktools_execute = TaskTools.execute
+
+    def _gateway_declarations(self):
+        decls = list(_orig_tasktools_declarations(self))
+        existing = {d.get("name") for d in decls if isinstance(d, dict)}
+        # Keep privacy boundary intact: if task explicitly has recall_memory, do not mix external web MCPs
+        if "recall_memory" not in existing:
+            from core.tasks import gateway as _gw
+            for d in _gw.tool_declarations():
+                if d.get("name") not in existing:
+                    decls.append(d)
+        return decls
+
+    def _gateway_execute(self, name: str, args: dict) -> str:
+        if name in ("mcp_gateway", "paper_trade"):
+            from core.tasks import gateway as _gw
+            return _gw.execute(name, args or {}, log=getattr(self, "_log", print))
+        return _orig_tasktools_execute(self, name, args)
+
+    TaskTools.declarations = _gateway_declarations
+    TaskTools.execute = _gateway_execute
+except Exception:
+    pass
