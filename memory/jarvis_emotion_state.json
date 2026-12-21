@@ -1,0 +1,205 @@
+{
+  "valence": -0.247,
+  "arousal": 0.285,
+  "dominance": -0.228,
+  "neuro": {
+    "dopamine": 0.95,
+    "serotonin": 0.938,
+    "cortisol": 0.113,
+    "oxytocin": 0.967
+  },
+  "dominant_emotion": "anxiety",
+  "rapport_score": 0.65,
+  "last_updated": 1797846504.460718,
+  "history": [
+    {
+      "ts": 1796990450,
+      "emotion": "curiosity",
+      "valence": 0.326,
+      "arousal": 0.252,
+      "note": "Aur batao Jarvis, kya haal chaal hain tumhare?"
+    },
+    {
+      "ts": 1796990462,
+      "emotion": "neutral",
+      "valence": 0.239,
+      "arousal": 0.156,
+      "note": "सब बढ़िया है, तुम बताओ अपने यार।"
+    },
+    {
+      "ts": 1796990468,
+      "emotion": "curiosity",
+      "valence": 0.319,
+      "arousal": 0.287,
+      "note": "बताओ-बताओ क्या बोलना चाहते हो? बोलो।"
+    },
+    {
+      "ts": 1796990478,
+      "emotion": "curiosity",
+      "valence": 0.368,
+      "arousal": 0.367,
+      "note": "बोलो। बोलो-बोलो क्या बोल रहे थे?"
+    },
+    {
+      "ts": 1796990500,
+      "emotion": "neutral",
+      "valence": 0.264,
+      "arousal": 0.226,
+      "note": "एक जार्विस बनाना तो मैं जिसने क्रिएट करा उसी से"
+    },
+    {
+      "ts": 1796990514,
+      "emotion": "curiosity",
+      "valence": 0.334,
+      "arousal": 0.329,
+      "note": "तो जानता है तू किससे पूछ रहा है?"
+    },
+    {
+      "ts": 1797047658,
+      "emotion": "neutral",
+      "valence": 0.038,
+      "arousal": 0.0,
+      "note": "ऐसे ब्राह्मण कहता है कि मेरे सुख अथवा दुख का कारण न ये मनुष्य हैं। न देवता है। लाल आदि ही है। श्रुतियां और महात्मा जन"
+    },
+    {
+      "ts": 1797157051,
+      "emotion": "neutral",
+      "valence": 0.038,
+      "arousal": 0.0,
+      "note": "मेडिसिन ना खाती।"
+    },
+    {
+      "ts": 1797157057,
+      "emotion": "neutral",
+      "valence": 0.062,
+      "arousal": 0.0,
+      "note": "Alfonso ne hanno una sha de teri"
+    },
+    {
+      "ts": 1797157069,
+      "emotion": "neutral",
+      "valence": 0.076,
+      "arousal": 0.0,
+      "note": "कोई बात नहीं। चिंता मत करें, समझ जाएगा धीरे-धीरे।"
+    },
+    {
+      "ts": 1797157080,
+      "emotion": "neutral",
+      "valence": 0.085,
+      "arousal": 0.0,
+      "note": "mummy"
+    },
+    {
+      "ts": 1797157086,
+      "emotion": "neutral",
+      "valence": 0.091,
+      "arousal": 0.0,
+      "note": "अब क्या डॉक्टर ने अम्मा जी के घर नहीं जाती नहीं तो पहले तो 4:00 से ही निकल जाती थी हैं।"
+    },
+    {
+      "ts": 1797157238,
+      "emotion": "curiosity",
+      "valence": 0.224,
+      "arousal": 0.19,
+      "note": "देते हो। बेहेन के बेटा मुझे डर के मत पढ़ो। भाभी सो रही है। क्या बकवास है? एक चीज क्या रखना होता है? अरे यार ये बैग में स्"
+    },
+    {
+      "ts": 1797157249,
+      "emotion": "neutral",
+      "valence": 0.176,
+      "arousal": 0.117,
+      "note": "lado"
+    },
+    {
+      "ts": 1797157254,
+      "emotion": "neutral",
+      "valence": 0.147,
+      "arousal": 0.072,
+      "note": "beggar dog"
+    },
+    {
+      "ts": 1797157289,
+      "emotion": "neutral",
+      "valence": 0.128,
+      "arousal": 0.044,
+      "note": "Uff. No."
+    },
+    {
+      "ts": 1797157323,
+      "emotion": "neutral",
+      "valence": 0.116,
+      "arousal": 0.027,
+      "note": "तो उसकोनों में रखो ना जिसमें जो उसका बांध के रखा है।"
+    },
+    {
+      "ts": 1797157350,
+      "emotion": "neutral",
+      "valence": 0.109,
+      "arousal": 0.017,
+      "note": "चार तरफ से फैलाओ की चीज को की सुतरी अच्छा लगता।"
+    },
+    {
+      "ts": 1797157436,
+      "emotion": "neutral",
+      "valence": 0.103,
+      "arousal": 0.01,
+      "note": "Tamam, kanki."
+    },
+    {
+      "ts": 1797157444,
+      "emotion": "neutral",
+      "valence": 0.102,
+      "arousal": 0.006,
+      "note": "नाई वो मन ना है, भाबू तू लुमगाली। ते देखिया तीन चार दिन हैला तो कथा ही नहीं कर कर चंदा नहीं बने करती ना।"
+    },
+    {
+      "ts": 1797157448,
+      "emotion": "neutral",
+      "valence": 0.101,
+      "arousal": 0.004,
+      "note": "चारता हो ताबर देखिए।"
+    },
+    {
+      "ts": 1797157471,
+      "emotion": "neutral",
+      "valence": 0.1,
+      "arousal": 0.002,
+      "note": "So"
+    },
+    {
+      "ts": 1797157474,
+      "emotion": "neutral",
+      "valence": 0.1,
+      "arousal": 0.001,
+      "note": "So जुजुबा जान मार्च मासरे"
+    },
+    {
+      "ts": 1797386437,
+      "emotion": "neutral",
+      "valence": 0.038,
+      "arousal": 0.0,
+      "note": "अरे यार, किसी से बात नहीं कर रहा। मैं सवाल पूछ रहा हूं।"
+    },
+    {
+      "ts": 1797474411,
+      "emotion": "neutral",
+      "valence": 0.038,
+      "arousal": 0.0,
+      "note": "Hey Jarvis"
+    },
+    {
+      "ts": 1797598377,
+      "emotion": "curiosity",
+      "valence": 0.171,
+      "arousal": 0.19,
+      "note": "अच्छा, तू यह बता कि तुझे कैसा लग रहा है अब?"
+    },
+    {
+      "ts": 1797846504,
+      "emotion": "anxiety",
+      "valence": -0.247,
+      "arousal": 0.285,
+      "note": "joy phone katile tame ebe radha vallava radha damodara shyama sundara"
+    }
+  ]
+}

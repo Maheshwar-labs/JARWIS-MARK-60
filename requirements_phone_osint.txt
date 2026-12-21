@@ -1,0 +1,4 @@
+phonenumbers>=8.13.0
+requests>=2.31.0
+plyer>=2.1.0
+tzdata>=2024.1

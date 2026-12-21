@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "quiet_hours": "",
+ "routines": [
+  {
+   "id": "rf3a56d",
+   "name": "Opening briefing",
+   "kind": "builtin",
+   "builtin": "briefing",
+   "text": "",
+   "trigger": {
+    "type": "startup"
+   },
+   "options": {
+    "news": true,
+    "news_topic": "technology",
+    "extra": "tell me 'Welcome home sir'; then summarize my Google Calendar agenda, and finally give me the absolute top technology headline efficiently. Keep it concise."
+   },
+   "deliver": "voice",
+   "agent": "general",
+   "minutes": 10,
+   "quiet": false,
+   "system": true,
+   "enabled": true,
+   "source": "",
+   "created": 1796865686.3423831,
+   "next_ts": 0.0,
+   "last_run": 1797847425.1050665,
+   "runs": 103,
+   "last_result": "ran"
+  },
+  {
+   "id": "rdd0bba",
+   "name": "Check-in",
+   "kind": "builtin",
+   "builtin": "checkin",
+   "text": "",
+   "trigger": {
+    "type": "idle",
+    "minutes": 15,
+    "cooldown": 20
+   },
+   "options": {
+    "focuses": [
+     "The user's active projects or goals, if any are stored: ask how something is going, or offer a relevant tip.",
+     "The time of day and the user's wellbeing: a warm check-in, a reminder to take a break, or something timely.",
+     "Something genuinely interesting or useful — a fact, a suggestion, or a question based on what you know about this person."
+    ]
+   },
+   "deliver": "voice",
+   "agent": "general",
+   "minutes": 10,
+   "quiet": true,
+   "system": true,
+   "enabled": true,
+   "source": "",
+   "created": 1796865686.3475487,
+   "next_ts": 0.0,
+   "last_run": 0.0,
+   "runs": 0,
+   "last_result": ""
+  },
+  {
+   "id": "rd73900",
+   "name": "News watch",
+   "kind": "builtin",
+   "builtin": "news_watch",
+   "text": "",
+   "trigger": {
+    "type": "time",
+    "rule": {
+     "type": "interval",
+     "minutes": 30,
+     "start": "00:00",
+     "end": "23:59"
+    }
+   },
+   "options": {},
+   "deliver": "voice",
+   "agent": "general",
+   "minutes": 10,
+   "quiet": true,
+   "system": true,
+   "enabled": true,
+   "source": "",
+   "created": 1796865686.351495,
+   "next_ts": 1797849000.0,
+   "last_run": 1797847425.1126337,
+   "runs": 53,
+   "last_result": "ran"
+  },
+  {
+   "id": "ra739d7",
+   "name": "Maheshwar sir, please study, study, study.",
+   "kind": "say",
+   "builtin": "",
+   "text": "Maheshwar sir, please study, study, study.",
+   "trigger": {
+    "type": "time",
+    "rule": {
+     "type": "interval",
+     "minutes": 15,
+     "start": "00:00",
+     "end": "23:59",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "options": {},
+   "deliver": "voice",
+   "agent": "general",
+   "minutes": 10,
+   "quiet": false,
+   "system": false,
+   "enabled": true,
+   "source": "",
+   "created": 1797169951.9617193,
+   "next_ts": 1797848100.0,
+   "last_run": 1797847425.1503196,
+   "runs": 40,
+   "last_result": "ran"
+  },
+  {
+   "id": "r2672a5",
+   "name": "Maheshwar sir, focus time. Please study, study, study.",
+   "kind": "say",
+   "builtin": "",
+   "text": "Maheshwar sir, focus time. Please study, study, study.",
+   "trigger": {
+    "type": "time",
+    "rule": {
+     "type": "interval",
+     "minutes": 15,
+     "start": "16:00",
+     "end": "20:00",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "options": {},
+   "deliver": "voice",
+   "agent": "general",
+   "minutes": 10,
+   "quiet": false,
+   "system": false,
+   "enabled": true,
+   "source": "",
+   "created": 1797170058.3981965,
+   "next_ts": 1797849000.0,
+   "last_run": 1797603308.4495678,
+   "runs": 15,
+   "last_result": "skipped: missed by 2339 min"
+  }
+ ],
+ "seeded": true
+}

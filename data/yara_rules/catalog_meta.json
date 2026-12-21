@@ -1,0 +1,33 @@
+{
+  "source": "Yara-Rules (Sanitized Windows Edition for JARVIS/FRIDAY)",
+  "total_files": 480,
+  "total_rules": 12807,
+  "categories": {
+    "antidebug_antivm": 1,
+    "capabilities": 1,
+    "crypto": 1,
+    "cve_rules": 14,
+    "email": 11,
+    "exploit_kits": 11,
+    "maldocs": 20,
+    "malware": 406,
+    "packers": 6,
+    "webshells": 9
+  },
+  "profiles": {
+    "quick": 74,
+    "maldocs": 20,
+    "email": 11,
+    "malware": 406,
+    "full": 480
+  },
+  "excluded": [
+    "deprecated/ (67 legacy files using unsupported androguard/cuckoo modules)",
+    "email/eml/*.eml (3 raw phishing sample emails removed for AV & competition safety)",
+    ".github/, .travis.yml, index_gen.sh, mobile_malware/ (Linux CI / empty dirs)"
+  ],
+  "sanitized": [
+    "malware/MALW_AZORULT.yar: removed Linux-only `import \"cuckoo\"` and mutex clause for Windows yara-python compatibility (kept full static PE/string/opcode signature).",
+    "malware/MALW_Eicar.yar: converted plain ASCII EICAR string to equivalent hex bytes so Windows Defender does not quarantine the rule file."
+  ]
+}

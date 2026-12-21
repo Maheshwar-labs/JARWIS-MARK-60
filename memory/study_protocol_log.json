@@ -1,0 +1,28 @@
+[
+  {
+    "date": "2026-12-14 23:59",
+    "mode": "study_session",
+    "subject": "Physics",
+    "duration_min": 0.1,
+    "focus_score": 97,
+    "checks": 1,
+    "distractions": 0,
+    "away": 0,
+    "drowsy": 0,
+    "yawn": 0,
+    "blocks_done": 0
+  },
+  {
+    "date": "2026-12-15 07:37",
+    "mode": "study_session",
+    "subject": "Physics",
+    "duration_min": 0.2,
+    "focus_score": 100,
+    "checks": 1,
+    "distractions": 0,
+    "away": 0,
+    "drowsy": 0,
+    "yawn": 0,
+    "blocks_done": 0
+  }
+]

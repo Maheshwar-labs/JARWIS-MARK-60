@@ -1,0 +1,33 @@
+__pycache__/ 
+*.pyc 
+.env 
+*.env 
+config/api_keys.json 
+*secret* 
+*token*
+
+# Local backups & runtime state
+_gesture_full_backup/
+*.bak
+*.old.pyw
+None
+logs/
+cloud_state/
+config/jarvis_engine_keys.json
+config/api_keys.json
+.env
+screenshots/
+
+# ── Mark 60 V8 Release Additions ─────────────────────────────────────────────
+backups/
+reports/
+memory/tasks/
+memory/conversations/
+memory/holodex_state.json
+config/identity.json
+config/jarvis_engine_keys.json
+config/channels.json
+*.zip
+v8_engine_payload/
+agent_router_payload/
+oracle_face_payload/

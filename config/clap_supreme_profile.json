@@ -1,0 +1,26 @@
+{
+  "clap_template": {
+    "peak": 0.3074,
+    "crest": 6.7084,
+    "kurtosis": 16.2109,
+    "centroid_khz": 3.8839,
+    "flatness": 0.7111,
+    "zcr": 0.1636,
+    "hf_ratio": 0.6939,
+    "attack": 0.0937
+  },
+  "snap_template": null,
+  "trigger_count": 10,
+  "false_reject_count": 30,
+  "triple_action": "media_play_pause",
+  "quad_stealth_enabled": true,
+  "morse_vitals_enabled": true,
+  "voice_wake_enabled": true,
+  "voice_threshold": 0.35,
+  "voice_gain": 2.5,
+  "guardian_enabled": true,
+  "night_stealth_enabled": true,
+  "hud_pill_enabled": true,
+  "chime_enabled": true,
+  "adaptive_enabled": true
+}

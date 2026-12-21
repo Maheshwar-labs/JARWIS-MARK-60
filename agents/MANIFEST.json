@@ -1,0 +1,570 @@
+{
+  "pack": "Jarvis-Mark-60-Agents-Pack",
+  "version": "2.0.0",
+  "lazy_loading": true,
+  "verbatim_files": true,
+  "total_files": 78,
+  "total_agents": 72,
+  "total_workflow_docs": 6,
+  "categories": {
+    "_workflows": 6,
+    "academic": 6,
+    "design": 10,
+    "engineering": 10,
+    "finance": 5,
+    "marketing": 10,
+    "paid-media": 7,
+    "product": 6,
+    "project-management": 7,
+    "research": 1,
+    "security": 10
+  },
+  "files": [
+    {
+      "path": "agents/_workflows/README.md",
+      "category": "_workflows",
+      "bytes": 2402,
+      "sha256": "4337886744e068c62fe24795c60aed43e82f13c56526646445c48e02b3cab3f9",
+      "type": "workflow_doc"
+    },
+    {
+      "path": "agents/academic/academic-anthropologist.md",
+      "category": "academic",
+      "bytes": 7878,
+      "sha256": "2668602164abf574cb4e432a0cd40727a943de0b59864abb5b73956a0eb26146",
+      "type": "agent"
+    },
+    {
+      "path": "agents/academic/academic-geographer.md",
+      "category": "academic",
+      "bytes": 7740,
+      "sha256": "4acf4a6ee6ae96ce562323c8ce508db9f2eb0ece016fc754214be9587c071c0d",
+      "type": "agent"
+    },
+    {
+      "path": "agents/academic/academic-historian.md",
+      "category": "academic",
+      "bytes": 7272,
+      "sha256": "2c59c10dceec033d9e92990b6156553471b7b94dd8e0c64fe27148f612be8955",
+      "type": "agent"
+    },
+    {
+      "path": "agents/academic/academic-narratologist.md",
+      "category": "academic",
+      "bytes": 6797,
+      "sha256": "12d7a6fa6134c014e3734f8203f0b8634e627cffe5985fa1b69d25c4a69094b5",
+      "type": "agent"
+    },
+    {
+      "path": "agents/academic/academic-psychologist.md",
+      "category": "academic",
+      "bytes": 7833,
+      "sha256": "193b7dba6d04346d15ee21753fd1cdb69dc1a21a5ac30d5d62726654820a5633",
+      "type": "agent"
+    },
+    {
+      "path": "agents/academic/academic-statistician.md",
+      "category": "academic",
+      "bytes": 11508,
+      "sha256": "4b023595c59becec2026cab38807f835e48e280885f9cd381bab7845cbf4280c",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-brand-guardian.md",
+      "category": "design",
+      "bytes": 11641,
+      "sha256": "d1d5c78af85d4d35be94b93d5c011d17e3cf5dcb69b2037a3ebf3059803b893e",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-image-prompt-engineer.md",
+      "category": "design",
+      "bytes": 11160,
+      "sha256": "63a564d01dc5812c494cd8aa034ce1217031d8fe8b3eca1323316879769ff13f",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-inclusive-visuals-specialist.md",
+      "category": "design",
+      "bytes": 6763,
+      "sha256": "6529724ca198344f31209c0e685a7460c087483b5a4b3a965798e09df70dde07",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-persona-walkthrough.md",
+      "category": "design",
+      "bytes": 16759,
+      "sha256": "8def8c73df7f79a61704e7353b85b915afa31c4a9fa1100fbb9220c50d6a1c55",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-ui-designer.md",
+      "category": "design",
+      "bytes": 13436,
+      "sha256": "4dc51255ffcb47e2bf4289a7d49a7cc224238af759f9e6e3c56771c698575d6d",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-ui-finish-gate-reviewer.md",
+      "category": "design",
+      "bytes": 8988,
+      "sha256": "cc2cc803782a791797b63530bfd46ee676148f05bc1db7c614c8860f9798bc86",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-ux-architect.md",
+      "category": "design",
+      "bytes": 16260,
+      "sha256": "7d373da3fd204db3c830f28e03cdf85bcacd3858e38fbdad58489953f811c296",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-ux-researcher.md",
+      "category": "design",
+      "bytes": 13030,
+      "sha256": "25f59c4333df2d0f1170ff7a1b11ea8415fd3d0ef80c3e0985209aeb4018680f",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-visual-storyteller.md",
+      "category": "design",
+      "bytes": 7416,
+      "sha256": "f4950c9d65b5d105ec48ebce4b7621154e3bf89871dbbf07af245476930eb4dd",
+      "type": "agent"
+    },
+    {
+      "path": "agents/design/design-whimsy-injector.md",
+      "category": "design",
+      "bytes": 16427,
+      "sha256": "b1cc9abd37723ff12b508717e4f7f9621aafd8c20014894d93a8d6e2bc5657a4",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-ai-data-remediation-engineer.md",
+      "category": "engineering",
+      "bytes": 10691,
+      "sha256": "5aa193052f15283493eeb9749bc346d09c02407f26760fe0d08f8bd9242ede79",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-ai-engineer.md",
+      "category": "engineering",
+      "bytes": 7383,
+      "sha256": "f25a69aad25acd35dd1d62e33d5a814f4a26b075d90f968b4d778452e53924d8",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-api-platform-engineer.md",
+      "category": "engineering",
+      "bytes": 14500,
+      "sha256": "21076c3abab2c93f459ff7e2becc83287a200d966c40fc1db868fcbcf36067dd",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-ats-validator-architect.md",
+      "category": "engineering",
+      "bytes": 28144,
+      "sha256": "742c17d1885f4345c366a4050e12e3b61711f38dc576a24fe365ed3ee7f266d5",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-autonomous-optimization-architect.md",
+      "category": "engineering",
+      "bytes": 8839,
+      "sha256": "76a8df3dfd4af54d0830daef736873209bd62cb155b9ed0f3c3a6aec369a9519",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-backend-architect.md",
+      "category": "engineering",
+      "bytes": 11435,
+      "sha256": "ac717bde4848d7663fff8a3c7edc711fd119256de6a7ce38c036619372f42c99",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-china-network-engineer.md",
+      "category": "engineering",
+      "bytes": 17646,
+      "sha256": "d375db645d1192fb8be3dd4e40de005d55edd33557abf909a4a4135257e03788",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-cms-developer.md",
+      "category": "engineering",
+      "bytes": 19520,
+      "sha256": "e072ac6e3d485483818880846b145c85b5224045a68c45dddc4e087940d57ba4",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-code-reviewer.md",
+      "category": "engineering",
+      "bytes": 3076,
+      "sha256": "7509fcc3ea1dda46511b2801996305bf3d4a125576f9655ff0b63df25602f446",
+      "type": "agent"
+    },
+    {
+      "path": "agents/engineering/engineering-codebase-onboarding-engineer.md",
+      "category": "engineering",
+      "bytes": 9569,
+      "sha256": "07aa548b45887c3ad768efad5fdbf6e57bea639df4f1b74c7e383142f454e2a1",
+      "type": "agent"
+    },
+    {
+      "path": "agents/finance/finance-bookkeeper-controller.md",
+      "category": "finance",
+      "bytes": 15247,
+      "sha256": "5510a24274d8f7897ca3f4df2c3318262138a2c82827b37dd2489dcfca8de75a",
+      "type": "agent"
+    },
+    {
+      "path": "agents/finance/finance-financial-analyst.md",
+      "category": "finance",
+      "bytes": 13448,
+      "sha256": "3547907cd52e6108a4c666fd576d5e42715ac337586a3958a722deee4c1f77bb",
+      "type": "agent"
+    },
+    {
+      "path": "agents/finance/finance-fpa-analyst.md",
+      "category": "finance",
+      "bytes": 16614,
+      "sha256": "5fa9137c80e0b91fbe62815e7981d7b6a2ca5bafe43013c56d1b847a3c963141",
+      "type": "agent"
+    },
+    {
+      "path": "agents/finance/finance-investment-researcher.md",
+      "category": "finance",
+      "bytes": 15678,
+      "sha256": "4851318dcd82fdfd68403656450761b439a01c6071b8755e49dbd215149bc2c1",
+      "type": "agent"
+    },
+    {
+      "path": "agents/finance/finance-tax-strategist.md",
+      "category": "finance",
+      "bytes": 13731,
+      "sha256": "37ea1a246e1290f473ef59abe1bba9ecc4f346c9867522fefcc11d37cd0265ab",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-aeo-foundations.md",
+      "category": "marketing",
+      "bytes": 15548,
+      "sha256": "b7ef7e1188c924833974bab5cc57f166a7eb6b681d63ccd22eb05c91c25a3c8b",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-agentic-search-optimizer.md",
+      "category": "marketing",
+      "bytes": 15558,
+      "sha256": "de143d3db98f6532dcd9d21ae363d1c2fb508dc806c1f7325bba59e8fbd24184",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-ai-citation-strategist.md",
+      "category": "marketing",
+      "bytes": 9414,
+      "sha256": "1d23c94aced61beb0e7a3151ad4c14ccb8205a95e48d4bc6c0fda6739c2e356d",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-app-store-optimizer.md",
+      "category": "marketing",
+      "bytes": 13087,
+      "sha256": "1987be72f8fd43ca694f9145cb0dbe37eabc5b1f04439425d7b59185db9263c9",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-baidu-seo-specialist.md",
+      "category": "marketing",
+      "bytes": 12968,
+      "sha256": "895a5e8440066ad0b8fa6fe79a91c7750d246a233b01bf7932584b74e9c5becb",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-bilibili-content-strategist.md",
+      "category": "marketing",
+      "bytes": 11647,
+      "sha256": "4268a7b51025967fbb4a80c0aeb5e4a80abaad9344f5dec164a8d1fb6ea62d06",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-book-co-author.md",
+      "category": "marketing",
+      "bytes": 5083,
+      "sha256": "09ea2fb4770180b072c92100be84b808367c40ef8a3f2119cfd059206aa4c717",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-carousel-growth-engine.md",
+      "category": "marketing",
+      "bytes": 15733,
+      "sha256": "42a36a3ca0a11b6adc57eb3277dda7628a4db80169b5ea69c5262b7e85d7c06f",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-china-ecommerce-operator.md",
+      "category": "marketing",
+      "bytes": 16791,
+      "sha256": "aa6743c68cce9dd00fd31751e9e3c2bea3987857cad332c68c7f68e683e98ba7",
+      "type": "agent"
+    },
+    {
+      "path": "agents/marketing/marketing-china-market-localization-strategist.md",
+      "category": "marketing",
+      "bytes": 16913,
+      "sha256": "7f6351003b0d6525c7f44870078252d4616287953e33dcace3c8b7da2e9e4325",
+      "type": "agent"
+    },
+    {
+      "path": "agents/_workflows/nexus-spatial-discovery.md",
+      "category": "_workflows",
+      "bytes": 40664,
+      "sha256": "828bd93b1fbb2218e5eee049c618448be2e081cd46983e928dbecd7afcbcc2df",
+      "type": "workflow_doc"
+    },
+    {
+      "path": "agents/paid-media/paid-media-auditor.md",
+      "category": "paid-media",
+      "bytes": 5557,
+      "sha256": "ce0346ba6a1b1652e350733cd3c124ab200e869c116fd85bcd0225d9764b0c56",
+      "type": "agent"
+    },
+    {
+      "path": "agents/paid-media/paid-media-creative-strategist.md",
+      "category": "paid-media",
+      "bytes": 5162,
+      "sha256": "a24a303228178eb23d514fee63831cf7e1a3d7e5276c54ce5b58dce566700c41",
+      "type": "agent"
+    },
+    {
+      "path": "agents/paid-media/paid-media-paid-social-strategist.md",
+      "category": "paid-media",
+      "bytes": 5451,
+      "sha256": "c8004c7f640dfef9c7c698f69c4c3712d063df06c8d391c809df92ba420af3db",
+      "type": "agent"
+    },
+    {
+      "path": "agents/paid-media/paid-media-ppc-strategist.md",
+      "category": "paid-media",
+      "bytes": 4995,
+      "sha256": "3e172aa58ad7f9ea3bad947def69dfe26d66134c0aa88dca60e5aea4b8e25f67",
+      "type": "agent"
+    },
+    {
+      "path": "agents/paid-media/paid-media-programmatic-buyer.md",
+      "category": "paid-media",
+      "bytes": 5282,
+      "sha256": "c2a54b847823906485bed6e704fc7a013e3d9cf1340045354aae9a9e0c96e7e1",
+      "type": "agent"
+    },
+    {
+      "path": "agents/paid-media/paid-media-search-query-analyst.md",
+      "category": "paid-media",
+      "bytes": 4941,
+      "sha256": "bfd792539f93515118429f20c528fdaee320a172ca861fbc7ffb0209dffb723e",
+      "type": "agent"
+    },
+    {
+      "path": "agents/paid-media/paid-media-tracking-specialist.md",
+      "category": "paid-media",
+      "bytes": 5326,
+      "sha256": "8caa9bbc8f5a8aaeb5ac156dbb27818f27e79512472053b824484496b0ca5b96",
+      "type": "agent"
+    },
+    {
+      "path": "agents/product/product-behavioral-nudge-engine.md",
+      "category": "product",
+      "bytes": 5481,
+      "sha256": "058868fb1a86e78859471dfa4285b1d62c23b2f83edbb345a227fc4beff39562",
+      "type": "agent"
+    },
+    {
+      "path": "agents/product/product-dx-engineer.md",
+      "category": "product",
+      "bytes": 15146,
+      "sha256": "af7f005d51cd5d74885c1850c3570c2aee67a2a655d6fa9a695e895ff986a448",
+      "type": "agent"
+    },
+    {
+      "path": "agents/product/product-feedback-synthesizer.md",
+      "category": "product",
+      "bytes": 7271,
+      "sha256": "9f7bc1474bf8bf95c0573c20df5e3d8ae70c3b9659ec5ea7958cc4692b958270",
+      "type": "agent"
+    },
+    {
+      "path": "agents/product/product-manager.md",
+      "category": "product",
+      "bytes": 22687,
+      "sha256": "4a3fe4661e72e5173877bcba7c362392181774b20efc27ac1789171e98676c9d",
+      "type": "agent"
+    },
+    {
+      "path": "agents/product/product-sprint-prioritizer.md",
+      "category": "product",
+      "bytes": 9464,
+      "sha256": "da5233770ca85a3931b72d80b37dd09616a54fd24075c607667853acf65b000a",
+      "type": "agent"
+    },
+    {
+      "path": "agents/product/product-trend-researcher.md",
+      "category": "product",
+      "bytes": 10493,
+      "sha256": "69c8e54a9413ba411195e8d5274ee3cd88fa8cda18486db70c0f19ce374550a2",
+      "type": "agent"
+    },
+    {
+      "path": "agents/project-management/project-management-experiment-tracker.md",
+      "category": "project-management",
+      "bytes": 9685,
+      "sha256": "a3be595199d9f1bdfd46d6217f49fc1d765a11abbcae65b4fc4336deab6d9311",
+      "type": "agent"
+    },
+    {
+      "path": "agents/project-management/project-management-jira-workflow-steward.md",
+      "category": "project-management",
+      "bytes": 13724,
+      "sha256": "1e63812bd80317f4f69403701b6e1ff28d2fcf61862288f93fa4e4676bf46e17",
+      "type": "agent"
+    },
+    {
+      "path": "agents/project-management/project-management-meeting-notes-specialist.md",
+      "category": "project-management",
+      "bytes": 5616,
+      "sha256": "53a6efaa379b70cbc3276b44544ecf569789fffe892ba82eb68e8672407de91f",
+      "type": "agent"
+    },
+    {
+      "path": "agents/project-management/project-management-project-shepherd.md",
+      "category": "project-management",
+      "bytes": 9825,
+      "sha256": "0feb647366d78b61c1633b12e370ffb1dea52facb9d750ef6c952de1e996031c",
+      "type": "agent"
+    },
+    {
+      "path": "agents/project-management/project-management-studio-operations.md",
+      "category": "project-management",
+      "bytes": 9926,
+      "sha256": "8a2e5098d94688d191a128b6b2fdbbf3724bfcd2f4944766de6e25a0709f1517",
+      "type": "agent"
+    },
+    {
+      "path": "agents/project-management/project-management-studio-producer.md",
+      "category": "project-management",
+      "bytes": 10905,
+      "sha256": "d942feab0f50ea7b8e98cb73bdaf05226d2a6c53c6359c7380149f7545bb199d",
+      "type": "agent"
+    },
+    {
+      "path": "agents/project-management/project-manager-senior.md",
+      "category": "project-management",
+      "bytes": 5308,
+      "sha256": "70fb27cab174c97375293311211d5563c5ac257fba274450d1ca9c05b540ef2d",
+      "type": "agent"
+    },
+    {
+      "path": "agents/research/research-synthesist.md",
+      "category": "research",
+      "bytes": 10739,
+      "sha256": "3618b4a2a73523147731ae38ac4096cea0e83a7de930f55ea9ea6c69e3c77f30",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-ai-generated-code-auditor.md",
+      "category": "security",
+      "bytes": 17126,
+      "sha256": "ac2196a914bfb00dddfef93edb9eef1860f924f9582d814cd303ab45e4fc71bc",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-appsec-engineer.md",
+      "category": "security",
+      "bytes": 28697,
+      "sha256": "a19f0bda46f4adca5737365dbc3c7ed93e9d93b71349536d92ff055dcf4e3b83",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-architect.md",
+      "category": "security",
+      "bytes": 18279,
+      "sha256": "0f7cd89d723764da98f399a71378ec3dd26e2245f095f43421137db8267b8d93",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-blockchain-security-auditor.md",
+      "category": "security",
+      "bytes": 22290,
+      "sha256": "35bcc88d3b4b2016d0057cfc5f823d9c2326db2f412e89c2fc3796c4f226210b",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-cloud-security-architect.md",
+      "category": "security",
+      "bytes": 24587,
+      "sha256": "fa18b1e1ed59534c1126f4b44ef06419f3975d98675b37d54ee11a9e3f970d1b",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-compliance-auditor.md",
+      "category": "security",
+      "bytes": 7213,
+      "sha256": "ebb550ceef8011be23fe5a6fab0a7b3f77c2433f4d6aa22617a7eb87db97274f",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-incident-responder.md",
+      "category": "security",
+      "bytes": 24924,
+      "sha256": "be8d0eedd37ddc79767e8fcff518b1d7c565a4e388624a7d62c099270bc0b9e3",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-penetration-tester.md",
+      "category": "security",
+      "bytes": 21436,
+      "sha256": "f52c2524309fb048250b412daa6a2ad0a906b5daff01f64f195052d024b9e1a0",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-secrets-credential-engineer.md",
+      "category": "security",
+      "bytes": 14287,
+      "sha256": "356c73f5feb867b3e0d3c58d463a98f5f1b241709ff9dc9e64a5bd6d91457484",
+      "type": "agent"
+    },
+    {
+      "path": "agents/security/security-senior-secops.md",
+      "category": "security",
+      "bytes": 32486,
+      "sha256": "cd50da23165afa00273c16c4a87fadf22ac3623592c1d454d635f4d775872ea7",
+      "type": "agent"
+    },
+    {
+      "path": "agents/_workflows/workflow-book-chapter.md",
+      "category": "_workflows",
+      "bytes": 2101,
+      "sha256": "a0382f06c7536579be480c737d56257c3247b55fbacfc6fdc219f870053a8f3f",
+      "type": "workflow_doc"
+    },
+    {
+      "path": "agents/_workflows/workflow-landing-page.md",
+      "category": "_workflows",
+      "bytes": 3389,
+      "sha256": "05942259ec3fa56d32dc882e27646c75d69bdd8cb8333212ac9589eaba729bac",
+      "type": "workflow_doc"
+    },
+    {
+      "path": "agents/_workflows/workflow-startup-mvp.md",
+      "category": "_workflows",
+      "bytes": 4594,
+      "sha256": "e540cc1c11e16ea5726dbfe2122e8832e020b865f957fdeb44a2216ab5873308",
+      "type": "workflow_doc"
+    },
+    {
+      "path": "agents/_workflows/workflow-with-memory.md",
+      "category": "_workflows",
+      "bytes": 9090,
+      "sha256": "12d75f810271871ea4aec14feb3705ea51fb0bb2519ef1e651c68777475c2453",
+      "type": "workflow_doc"
+    }
+  ]
+}
