@@ -31,3 +31,27 @@ config/channels.json
 v8_engine_payload/
 agent_router_payload/
 oracle_face_payload/
+
+# --- Repo Hygiene (Backups & Runtime Artifacts) ---
+*.bak
+*.bak_*
+*.bak.*
+backup_*/
+lswifi_*.json
+patch_*.py
+memory/*.db
+memory/*.db-wal
+memory/*.db-shm
+memory/study_semantic_cache.json
+memory/shield_fim_baseline.json
+
+# --- Mark-58 Style Clean Repo Rules ---
+cache/
+logs/
+screenshots/
+backups/
+gesture_backup/
+old_launchers/
+cloud_state/
+config/*key*.json
+config/api_keys.json
