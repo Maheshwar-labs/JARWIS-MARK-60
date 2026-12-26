@@ -454,7 +454,7 @@ class TelegramCallOverlay(QDialog):
             msg = item.get("say", "")
             label = f"{t}  |  {m.upper()}  |  {d}" + (f"  |  {msg}" if msg else "")
             _disp_t = self._format_ampm_label(item.get("time", "07:00"))
-            self.sched_list.addItem(f"[{item.get("days", "daily")}] {_disp_t} [{item.get("mode", "call")}] -> {item.get("message", "")}")
+            self.sched_list.addItem(f"[{item.get('days', 'daily')}] {_disp_t} [{item.get('mode', 'call')}] -> {item.get('message', '')}")
 
     def _add_schedule(self) -> None:
         raw_t = self.sched_time_in.text().strip()
