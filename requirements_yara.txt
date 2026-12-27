@@ -1,2 +1,0 @@
-yara-python>=4.5.0
-plyer>=2.1.0

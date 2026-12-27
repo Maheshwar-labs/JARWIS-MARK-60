@@ -189,3 +189,9 @@ PyYAML
 zeroconf
 webrtcvad-wheels
 webrtcvad-wheels
+
+# Merged optional dependencies
+phonenumbers>=8.13.0
+plyer>=2.1.0
+tzdata>=2024.1
+yara-python>=4.5.0

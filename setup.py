@@ -136,9 +136,8 @@ LINUX_SYSTEM_PACKAGES = [
 ]
 
 # 5. Complete auto-wired project file inventory
-WIRED_PROJECT_FILES = {   'Root Scripts': [   'discord_bot.py',
+WIRED_PROJECT_FILES = {   'Root Scripts': [   'tools/discord_bot.py',
                         'tools/enroll_owner_voice.py',
-                        'gesture_utils.py',
                         'jarvis_brain_worker.py',
                         'jarvis_call_bridge.py',
                         'llm_client.py',

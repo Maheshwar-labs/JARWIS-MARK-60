@@ -183,17 +183,17 @@ def _emit_ui(player: Any, msg: str) -> str:
 
 
 def _pw_launcher_hint() -> str:
-    return "LAUNCH_PW_CHROME.bat" if platform.system() == "Windows" else "./launch_pw_chrome.sh (ya 'open PW' bolo)"
+    return "scripts/LAUNCH_PW_CHROME.bat" if platform.system() == "Windows" else "./launch_pw_chrome.sh (ya 'open PW' bolo)"
 
 
 def _launch_cdp_browser(url: str) -> tuple[bool, str]:
     """Launch Chrome/Edge/Brave/Chromium with --remote-debugging-port=9222 on Windows, macOS, or Linux."""
     sys_os = platform.system()
     if sys_os == "Windows":
-        bat = Path("LAUNCH_PW_CHROME.bat")
+        bat = Path("scripts/LAUNCH_PW_CHROME.bat")
         if bat.exists():
             os.startfile(str(bat))
-            return True, "dedicated CDP Chrome (Windows LAUNCH_PW_CHROME.bat, port 9222)"
+            return True, "dedicated CDP Chrome (Windows scripts/LAUNCH_PW_CHROME.bat, port 9222)"
         profile = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "PW_AI_Browser_Profile"
         candidates = [
             Path(os.environ.get("ProgramFiles", "")) / "Google/Chrome/Application/chrome.exe",

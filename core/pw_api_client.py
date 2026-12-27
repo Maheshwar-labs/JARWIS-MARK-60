@@ -120,7 +120,7 @@ def _api_req(
     tok = token or get_token()
     if not tok:
         return False, (
-            "PW auth token nahi mila. Pehle LAUNCH_PW_CHROME.bat se PW khol lo (token auto-save ho jayega), "
+            "PW auth token nahi mila. Pehle scripts/LAUNCH_PW_CHROME.bat se PW khol lo (token auto-save ho jayega), "
             "ya 'save_token' se apna Bearer token save karo."
         )
     url = base_url + path

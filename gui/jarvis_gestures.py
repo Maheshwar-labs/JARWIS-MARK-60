@@ -63,7 +63,7 @@ except Exception:
 
 # removed unused discord_bot
 MODEL_DOWNLOAD_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
-from gesture_utils import estimate_gesture_state, estimate_two_hand_zoom, orient_cursor_for_display, GestureTracker
+from core.gesture_utils import estimate_gesture_state, estimate_two_hand_zoom, orient_cursor_for_display, GestureTracker
 # removed unused smart_home
 # unused
 # unused
