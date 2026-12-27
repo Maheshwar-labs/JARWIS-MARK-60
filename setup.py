@@ -6,7 +6,7 @@ Supports Windows (primary), macOS, and Linux automatically:
   python setup.py                -> Full OS + hardware-aware install (core + OS native + auto-fitted optional pkgs + Playwright + FFmpeg)
   python setup.py --all-optional -> Attempt ALL optional/heavy packages regardless of RAM (best-effort per package)
   python setup.py --check        -> Fast cross-platform audit & verification only (no downloads)
-  python auto_wire_setup.py      -> Backup setup.py and re-wire any newly added files/packages
+  python setup.py --check      -> Backup setup.py and re-wire any newly added files/packages
 """
 from __future__ import annotations
 
@@ -797,7 +797,7 @@ def _scan_imports_status() -> tuple[list[str], list[str], list[str], list[str]]:
 
     imps: set[str] = set()
     for f in py_files:
-        if f.name in ("setup.py", "auto_wire_setup.py"):
+        if f.name in ("setup.py", "setup.py --check"):
             continue
         try:
             tree = ast.parse(f.read_text(encoding="utf-8-sig", errors="ignore"))
@@ -911,12 +911,12 @@ def _verify_all() -> None:
         if any(part in SKIP_DIRS for part in p.relative_to(HERE).parts):
             continue
         rel = p.relative_to(HERE).as_posix()
-        if p.name in ("__init__.py", "setup.py", "auto_wire_setup.py") or p.name.endswith(".bak"):
+        if p.name in ("__init__.py", "setup.py", "setup.py --check") or p.name.endswith(".bak"):
             continue
         if rel not in known_set:
             new_unwired.append(rel)
     if new_unwired:
-        print(f"ℹ️  {len(new_unwired)} new unwired file(s) — run `python auto_wire_setup.py`: {', '.join(new_unwired[:6])}")
+        print(f"ℹ️  {len(new_unwired)} new unwired file(s) — run `python setup.py --check`: {', '.join(new_unwired[:6])}")
     else:
         print(f"✅ Full Repo Wiring: 100% ({total_wired - total_missing}/{total_wired} files wired & present).")
 
@@ -971,18 +971,41 @@ def _verify_all() -> None:
         print(f"✅ Other-OS Native Packages WIRED for macOS/Linux ({len(other_os_wired)}): {', '.join(other_os_wired)}")
 
 
+# === M60_SETUP ===
+def _bootstrap_runtime(create=True):
+    made=False
+    for d in("cache","logs","config","memory","data"):
+        if create:(HERE/d).mkdir(parents=True,exist_ok=True)
+    r,ex=HERE/"config"/"api_keys.json",HERE/"config"/"api_keys.example.json"
+    if create and not r.exists() and ex.exists():
+        import shutil;shutil.copy2(ex,r);made=True
+        print("Created config/api_keys.json from template - paste your Gemini/Groq key before launch.")
+    return made
+def _install_req_safe(rf):
+    if not rf.exists():return
+    try:_run("Installing base requirements.txt...",[sys.executable,"-m","pip","install","-r",str(rf)]);return
+    except (subprocess.CalledProcessError,FileNotFoundError) as e:print(f"Bulk pip failed ({e}); retrying 1-by-1...")
+    bad=[]
+    for ln in rf.read_text("utf-8-sig",errors="replace").splitlines():
+        pkg=ln.split("#",1)[0].strip()
+        if not pkg or pkg.startswith("-"):continue
+        try:subprocess.run([sys.executable,"-m","pip","install",pkg],check=True)
+        except Exception:bad.append(pkg)
+    if bad:print("Skipped optional packages:",", ".join(bad))
+# === END M60_SETUP ===
+
 def main() -> None:
     check_only = "--check" in sys.argv
     force_all = "--all-optional" in sys.argv
     ram_gb = _system_ram_gb()
     mode_lbl = "AUDIT & VERIFY (--check)" if check_only else ("FULL + ALL-OPTIONAL" if force_all else "CROSS-PLATFORM AUTO-FIT INSTALL")
-    print(f"⚙  MARK LIV / MAYA AI setup v5.6 [{mode_lbl}] — OS: {OS} ({platform.machine()}), RAM: {ram_gb} GB, Python {sys.version_info[0]}.{sys.version_info[1]}")
+    print(f"⚙  J.A.R.V.I.S. Mark LX (60) Setup v6.0 [{mode_lbl}] — OS: {OS} ({platform.machine()}), RAM: {ram_gb} GB, Python {sys.version_info[0]}.{sys.version_info[1]}")
     _check_python()
+    _made_keys = _bootstrap_runtime(create=not check_only)
 
     if not check_only:
         req_file = HERE / "requirements.txt"
-        if req_file.exists():
-            _run("Installing base requirements.txt...", [sys.executable, "-m", "pip", "install", "-r", str(req_file)])
+        _install_req_safe(req_file)
 
         if COMMON_PACKAGES:
             try:
@@ -1022,13 +1045,14 @@ def main() -> None:
     elif OS == "Darwin":
         print("ℹ️  macOS tip: allow Accessibility & Screen Recording permissions in System Settings for global hotkeys.")
 
-    launch_hint = "LAUNCH_PW_CHROME.bat" if OS == "Windows" else "./launch_pw_chrome.sh"
-    print("\n✅ Cross-Platform Setup v5.6 Complete!")
+    launch_hint = "scripts/LAUNCH_PW_CHROME.bat" if OS == "Windows" else "./scripts/launch_pw_chrome.sh"
+    print("\n✅ J.A.R.V.I.S. Mark LX (60) Setup Complete!")
+    if _made_keys:
+        print("   0) Add API key       : open config/api_keys.json and paste your Gemini/Groq key")
     print("   1) Launch Jarvis     : python main.py")
     print(f"   2) Launch PW CDP     : {launch_hint} (or say 'PW kholo')")
     print("   3) Re-verify         : python setup.py --check")
     print("   4) Install optionals : python setup.py (auto-fit) OR python setup.py --all-optional")
-    print("   5) Re-wire new files : python auto_wire_setup.py")
 
 
 if __name__ == "__main__":
