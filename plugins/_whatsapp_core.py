@@ -4732,3 +4732,255 @@ class MacDesktop(Transport):
         lines.append("  · header controls: " +
                      (", ".join(f"'{n}'" for n, _r in chat.controls) or "none"))
         return ok, lines
+
+# === JARVIS_SMART_WA_MATCH_V2 ===
+import difflib as _wa_difflib
+
+_WA_DEVA_INDEP = {
+    "\u0905": "a", "\u0906": "a", "\u0907": "i", "\u0908": "ee",
+    "\u0909": "u", "\u090a": "oo", "\u090b": "ri", "\u090f": "e",
+    "\u0910": "ai", "\u0913": "o", "\u0914": "au", "\u090d": "e", "\u0911": "o",
+}
+_WA_DEVA_MATRA = {
+    "\u093e": "a", "\u093f": "i", "\u0940": "ee", "\u0941": "u",
+    "\u0942": "oo", "\u0943": "ri", "\u0947": "e", "\u0948": "ai",
+    "\u094b": "o", "\u094c": "au", "\u0945": "e", "\u0949": "o",
+}
+_WA_DEVA_CONS = {
+    "\u0915": "k", "\u0916": "kh", "\u0917": "g", "\u0918": "gh", "\u0919": "ng",
+    "\u091a": "ch", "\u091b": "chh", "\u091c": "j", "\u091d": "jh", "\u091e": "ny",
+    "\u091f": "t", "\u0920": "th", "\u0921": "d", "\u0922": "dh", "\u0923": "n",
+    "\u0924": "t", "\u0925": "th", "\u0926": "d", "\u0927": "dh", "\u0928": "n",
+    "\u092a": "p", "\u092b": "ph", "\u092c": "b", "\u092d": "bh", "\u092e": "m",
+    "\u092f": "y", "\u0930": "r", "\u0932": "l", "\u0933": "l", "\u0935": "v",
+    "\u0936": "sh", "\u0937": "sh", "\u0938": "s", "\u0939": "h",
+    "\u0958": "q", "\u0959": "kh", "\u095a": "gh", "\u095b": "z",
+    "\u095c": "r", "\u095d": "rh", "\u095e": "f", "\u095f": "y",
+}
+_WA_CHROME_PRE = (
+    re.compile(r"^\s*type\s+a\s+message\s+to\s+", re.I),
+    re.compile(r"^\s*message\s+to\s+", re.I),
+    re.compile(r"^\s*contact\s+info\s+", re.I),
+    re.compile(r"^\s*group\s+info\s+", re.I),
+    re.compile(r"^\s*profile\s+details\s+", re.I),
+    re.compile(r"^\s*chat\s+with\s+", re.I),
+)
+_WA_CHROME_SUF = (
+    re.compile(r"\s+click\s+here\s+for\s+contact\s+info.*$", re.I),
+    re.compile(r"\s+click\s+here\s+for\s+group\s+info.*$", re.I),
+)
+
+def _wa_has_devanagari(s: str) -> bool:
+    return any("\u0900" <= ch <= "\u097f" for ch in (s or ""))
+
+def _wa_deva_to_roman(text: str) -> str:
+    if not text or not _wa_has_devanagari(text):
+        return text or ""
+    out, n, i = [], len(text), 0
+    after_halant = False
+    while i < n:
+        ch = text[i]
+        if ch in _WA_DEVA_CONS:
+            base = _WA_DEVA_CONS[ch]
+            if i + 1 < n and text[i + 1] == "\u093c":
+                base = {"k": "q", "j": "z", "d": "r", "dh": "rh", "ph": "f"}.get(base, base)
+                i += 1
+            nxt = text[i + 1] if i + 1 < n else ""
+            if nxt == "\u094d":
+                out.append(base); i += 2; after_halant = True
+            elif nxt in _WA_DEVA_MATRA:
+                out.append(base + _WA_DEVA_MATRA[nxt]); i += 2; after_halant = False
+            else:
+                is_word_end = (i + 1 >= n) or not ("\u0900" <= nxt <= "\u097f")
+                if nxt in ("\u0902", "\u0901"):
+                    out.append(base + "a")
+                elif is_word_end and not after_halant:
+                    out.append(base)
+                else:
+                    out.append(base + "a")
+                i += 1; after_halant = False
+        elif ch in _WA_DEVA_INDEP:
+            out.append(_WA_DEVA_INDEP[ch]); i += 1; after_halant = False
+        elif ch in ("\u0902", "\u0901"):
+            nxt = text[i + 1] if i + 1 < n else ""
+            out.append("m" if nxt in ("\u092a", "\u092b", "\u092c", "\u092d", "\u092e") else "n")
+            i += 1; after_halant = False
+        elif ch == "\u0903":
+            out.append("h"); i += 1; after_halant = False
+        elif ch in _WA_DEVA_MATRA:
+            out.append(_WA_DEVA_MATRA[ch]); i += 1; after_halant = False
+        else:
+            out.append(ch); i += 1; after_halant = False
+    return "".join(out)
+
+def _wa_strip_chrome(phrase: str) -> str:
+    s = (phrase or "").strip()
+    for pat in _WA_CHROME_PRE:
+        s2 = pat.sub("", s)
+        if s2 != s and s2.strip():
+            s = s2.strip()
+    for pat in _WA_CHROME_SUF:
+        s2 = pat.sub("", s)
+        if s2 != s and s2.strip():
+            s = s2.strip()
+    return s
+
+def _wa_latin_fold(s: str) -> str:
+    s = _wa_deva_to_roman(s or "")
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    return s.casefold()
+
+def _wa_phonetic_key(word: str) -> str:
+    w = re.sub(r"[^a-z0-9]", "", _wa_latin_fold(word))
+    if not w:
+        return ""
+    for a, b in (
+        ("ks", "x"), ("cs", "x"),
+        ("ph", "f"), ("sh", "s"), ("ch", "c"), ("kh", "k"), ("gh", "g"),
+        ("bh", "b"), ("dh", "d"), ("th", "t"), ("jh", "j"), ("zh", "j"),
+        ("ee", "i"), ("oo", "u"), ("aa", "a"),
+        ("eya", "ia"), ("ey", "i"), ("ya", "a"), ("ay", "i"),
+        ("ai", "e"), ("au", "o"), ("ou", "u"), ("iy", "i"), ("ia", "i"),
+        ("ea", "i"), ("w", "v"), ("q", "k"), ("z", "j"),
+        ("ck", "k"), ("c", "k"), ("y", "i"),
+    ):
+        w = w.replace(a, b)
+    return re.sub(r"(.)\1+", r"\1", w)
+
+def _wa_consonants(word: str) -> str:
+    pk = _wa_phonetic_key(word)
+    if not pk:
+        return ""
+    body = re.sub(r"[aeiou]", "", pk[1:])
+    return re.sub(r"(.)\1+", r"\1", pk[0] + body)
+
+def _wa_token_score(w_raw: str, c_raw: str) -> float:
+    w = re.sub(r"[^a-z0-9]", "", _wa_latin_fold(w_raw))
+    c = re.sub(r"[^a-z0-9]", "", _wa_latin_fold(c_raw))
+    if not w or not c:
+        return 0.0
+    if w == c:
+        return 1.0
+    if len(w) <= 3 or len(c) <= 3:
+        pk_w, pk_c = _wa_phonetic_key(w), _wa_phonetic_key(c)
+        return 0.90 if (pk_w and pk_w == pk_c) else 0.0
+    if (w[-1] in "aeiou") != (c[-1] in "aeiou"):
+        w_trim = w[:-1] if len(w) >= 5 and w[-1] in "aeiou" else w
+        c_trim = c[:-1] if len(c) >= 5 and c[-1] in "aeiou" else c
+        if w_trim == c_trim:
+            return 0.94
+    pk_w, pk_c = _wa_phonetic_key(w), _wa_phonetic_key(c)
+    if not pk_w or not pk_c or pk_w[0] != pk_c[0]:
+        return 0.0
+    if pk_w == pk_c:
+        return 0.93
+    if (pk_w[-1] in "aeiou") != (pk_c[-1] in "aeiou"):
+        pk_wt = pk_w[:-1] if len(pk_w) >= 4 and pk_w[-1] in "aeiou" else pk_w
+        pk_ct = pk_c[:-1] if len(pk_c) >= 4 and pk_c[-1] in "aeiou" else pk_c
+        if pk_wt == pk_ct:
+            return 0.92
+    len_ratio = min(len(w), len(c)) / max(len(w), len(c))
+    if (c.startswith(w) or w.startswith(c)) and len_ratio >= 0.78:
+        return 0.88
+    if len_ratio < 0.68:
+        return 0.0
+    raw_sim = _wa_difflib.SequenceMatcher(None, w, c).ratio()
+    phon_sim = _wa_difflib.SequenceMatcher(None, pk_w, pk_c).ratio()
+    cw, cc = _wa_consonants(w), _wa_consonants(c)
+    cons_sim = _wa_difflib.SequenceMatcher(None, cw, cc).ratio() if (cw and cc) else 0.0
+    diff_end_vowel = (pk_w[-1] in "aeiou" and pk_c[-1] in "aeiou" and pk_w[-1] != pk_c[-1] and len(cw) <= 3)
+    if cw == cc and len(cw) >= 3 and (pk_w[-1] in "aeiou") == (pk_c[-1] in "aeiou") and not diff_end_vowel:
+        return 0.89
+    if cw == cc and len(w) >= 5 and len(c) >= 5 and pk_w[-1] == pk_c[-1]:
+        return 0.88
+    if len(pk_w) >= 4 and len(pk_c) >= 4 and pk_w[:-1] == pk_c[:-1] and {pk_w[-1], pk_c[-1]} == {"b", "v"}:
+        return 0.87
+    if raw_sim >= 0.80 and cons_sim >= 0.75 and not diff_end_vowel:
+        return max(raw_sim, phon_sim)
+    if phon_sim >= 0.82 and cons_sim >= 0.80 and not diff_end_vowel:
+        return phon_sim
+    return 0.0
+
+def _smart_contact_match(wanted: str, phrase: str) -> bool:
+    if not wanted or not phrase:
+        return False
+    cleaned = _wa_strip_chrome(phrase)
+    wd = re.sub(r"\D", "", wanted)
+    pd = re.sub(r"\D", "", cleaned)
+    if len(wd) >= 7 and (wd in pd or pd in wd):
+        return True
+    w_tokens = re.findall(r"[a-z0-9]+", _wa_latin_fold(wanted))
+    p_tokens = re.findall(r"[a-z0-9]+", _wa_latin_fold(cleaned))
+    if not w_tokens or not p_tokens:
+        return False
+    cand_pool = list(p_tokens)
+    for idx in range(len(p_tokens) - 1):
+        cand_pool.append(p_tokens[idx] + p_tokens[idx + 1])
+    if len(w_tokens) >= 2:
+        joined_w = "".join(w_tokens)
+        if max((_wa_token_score(joined_w, ct) for ct in cand_pool), default=0.0) >= 0.82:
+            return True
+    scores = [max((_wa_token_score(wt, ct) for ct in cand_pool), default=0.0) for wt in w_tokens]
+    return bool(scores) and min(scores) >= 0.80
+
+def _wa_search_candidates(contact: str) -> list[str]:
+    raw = (contact or "").strip()
+    if not raw:
+        return []
+    cands: list[str] = []
+    def _add(q: str) -> None:
+        q = (q or "").strip()
+        if q and all(q.casefold() != x.casefold() for x in cands):
+            cands.append(q)
+    _add(raw)
+    base = _wa_deva_to_roman(raw).strip() if _wa_has_devanagari(raw) else raw
+    _add(base)
+    v1 = re.sub(r"ee", "i", base, flags=re.I)
+    v1 = re.sub(r"oo", "u", v1, flags=re.I)
+    v1 = re.sub(r"aa", "a", v1, flags=re.I)
+    _add(v1)
+    if "v" in base.lower():
+        _add(re.sub(r"v", "w", base, flags=re.I))
+    parts = [t for t in re.split(r"\s+", base) if len(t) >= 3]
+    if len(parts) >= 2:
+        _add(parts[0])
+    alpha = re.sub(r"[^a-zA-Z]", "", parts[0] if parts else base)
+    if len(alpha) >= 6:
+        _add(alpha[:4])
+    return cands[:4]
+
+if "name_in_phrase" in globals():
+    _orig_name_in_phrase_v2 = name_in_phrase
+    def name_in_phrase(wanted: str, phrase: str) -> bool:
+        if _orig_name_in_phrase_v2(wanted, phrase):
+            return True
+        return _smart_contact_match(wanted, phrase)
+
+if "names_match" in globals():
+    _orig_names_match_v2 = names_match
+    def names_match(wanted: str, shown: str) -> bool:
+        if _orig_names_match_v2(wanted, shown):
+            return True
+        return _smart_contact_match(wanted, shown)
+
+if "WindowsDesktop" in globals() and hasattr(WindowsDesktop, "_search_for_message"):
+    _orig_win_search_msg_v2 = WindowsDesktop._search_for_message
+    def _smart_win_search_msg_v2(self, contact: str, conf: dict):
+        cands = _wa_search_candidates(contact)
+        if not cands:
+            return None
+        for idx, query in enumerate(cands):
+            c_conf = dict(conf or {})
+            if idx < len(cands) - 1:
+                c_conf["search_wait"] = min(2.2, float(c_conf.get("search_wait", 4.0) or 4.0))
+            if idx > 0:
+                print(f"[WhatsApp] Universal retry #{idx}: searching {query!r} for {contact!r}")
+            got = _orig_win_search_msg_v2(self, query, c_conf)
+            if got is not None:
+                title = getattr(got, "raw_title", "") or getattr(got, "placeholder", "") or str(got)
+                if name_in_phrase(contact, title):
+                    return got
+        return None
+    WindowsDesktop._search_for_message = _smart_win_search_msg_v2
+# === END JARVIS_SMART_WA_MATCH_V2 ===
